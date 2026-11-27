@@ -119,7 +119,6 @@ void Stack::do_operation(double (*func)(double a, double b)) {
         return;
     }
     if (select_mode) {
-        std::cout << "select_mode";
         to_selected(func);
         return;
     }

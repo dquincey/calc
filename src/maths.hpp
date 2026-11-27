@@ -3,7 +3,7 @@
 namespace maths {
 
 bool is_between(int low, int high, int val);
-
+double evaluate_string(std::string str);
 int move_towards(int a, int b);
 std::string format_double(double num);
 double add(double a, double b);

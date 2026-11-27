@@ -4,14 +4,15 @@
 #include <algorithm>
 #include <iostream>
 #include <string>
+#include <vector>
 namespace textbox {
+
 void Textbox::render() {
     draw::make_square(x1, y1, x2, y2);
     tb_print(string_pos_x, string_pos_y, TB_DEFAULT, TB_DEFAULT, text.c_str());
     tb_set_cursor(string_pos_x + cursor_position, string_pos_y);
 }
 void Textbox::push_char(const char &character) {
-    // cursor_position = std::clamp(cursor_position, 0, static_cast<int>(text.size()));
     text.insert(text.begin() + cursor_position, character);
     move_cursor(1);
 }

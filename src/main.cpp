@@ -29,8 +29,8 @@ int main() {
         }
         if (ev.key == TB_KEY_ENTER) {
             if (*text_box.get_text() != "") {
-
                 number_stack.push_stack(text_box.get_text());
+                std::cerr << maths::evaluate_string(*text_box.get_text()) << std::endl;
                 text_box.clear();
             }
         }
@@ -58,6 +58,8 @@ int main() {
         }
         if (ev.key == TB_KEY_ARROW_RIGHT) {
             text_box.move_cursor(1);
+        }
+        if (ev.ch == '+') {
         }
         if (ev.ch == 'a') {
             number_stack.do_operation(maths::add);
