@@ -18,11 +18,19 @@ Stack::Stack(int X1, int Y1, int X2, int Y2) {
     Stack::render();
 }
 
-void Stack::push_stack(std::string *number) {
+void Stack::push_stack(std::string number) {
     if (number_stack.size() > 0) {
-        number_stack.insert(number_stack.begin() + focus + 1, std::stod(*number));
+        number_stack.insert(number_stack.begin() + focus + 1, std::stod(number));
     } else {
-        number_stack.emplace_back(std::stod(*number));
+        number_stack.emplace_back(std::stod(number));
+    }
+    change_focus(1);
+}
+void Stack::push_stack(double number) {
+    if (number_stack.size() > 0) {
+        number_stack.insert(number_stack.begin() + focus + 1, number);
+    } else {
+        number_stack.emplace_back(number);
     }
     change_focus(1);
 }
@@ -96,7 +104,6 @@ void Stack::move(int change) {
     change_focus(change);
 }
 void Stack::to_selected(double (*func)(double a, double b)) {
-    std::cerr << std::endl;
     if (number_stack.empty() || !select_mode) {
         return;
     }
@@ -123,7 +130,7 @@ void Stack::do_operation(double (*func)(double a, double b)) {
         return;
     }
     if (focus - 1 >= 0) {
-        number_stack[focus] = func(number_stack[focus], number_stack[focus - 1]);
+        number_stack[focus] = func(number_stack[focus - 1], number_stack[focus]);
         number_stack.erase(number_stack.begin() + (focus - 1));
         change_focus(-1);
     }

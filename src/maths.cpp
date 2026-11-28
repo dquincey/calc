@@ -3,6 +3,7 @@
 #include <cctype>
 #include <cstdlib>
 #include <iostream>
+#include <regex>
 #include <string>
 #include <utility>
 #include <vector>
@@ -43,8 +44,8 @@ double subtract(double a, double b) { return a - b; }
 double multiply(double a, double b) { return a * b; }
 double divide(double a, double b) { return a / b; }
 double evaluate_string(std::string str) {
-    std::string first_block;
     std::vector<double> numbers = {};
+    std::vector<double (*)(double, double)> operations;
     bool is_digit = true;
     if (std::isdigit(str[0])) {
     }
@@ -63,17 +64,73 @@ double evaluate_string(std::string str) {
         }
         return str.substr(start, i - start);
     };
-
+    auto is_neg = [&](int i) {
+        if (!(i - 1 >= 0 && str[i - 1] == '-')) {
+            std::cerr << "behind isn't -\n";
+            return false;
+        }
+        if (i - 2 < 0) {
+            std::cerr << "is a negative!" << std::endl;
+            return true;
+        }
+        if (std::isdigit(str[i - 2])) {
+            return false;
+        } else {
+            std::cerr << "is a negative!" << std::endl;
+            return true;
+        }
+    };
     if (is_digit == true) {
         for (int i = 0; i < static_cast<int>(str.length()); i++) {
-            if (!(std::isdigit(str[i]) || str[i] == '-' || str[i] == '.')) {
+            if (!(std::isdigit(str[i]) || str[i] == '.')) {
                 continue;
             }
             std::string current_number = get_number(i);
+            if (is_neg(i)) {
+                i += current_number.length() - 1;
+                current_number.insert(current_number.begin(), '-');
+            } else {
+                i += current_number.length();
+            }
             numbers.emplace_back(stod(current_number));
-            i += current_number.length();
+            std::cerr << stod(current_number) << std::endl;
+            switch (str[i]) {
+            case '-':
+                operations.emplace_back(subtract);
+                std::cerr << "subtraction detected\n";
+                break;
+            case '+':
+                operations.emplace_back(add);
+                std::cerr << "addition detected\n";
+                break;
+            case '/':
+                operations.emplace_back(divide);
+                break;
+            case '*':
+                operations.emplace_back(multiply);
+                break;
+            }
         }
     }
-    return numbers[0];
+    for (int i = 0; i < numbers.size(); i++) {
+        std::cerr << "numbers: " << std::endl;
+        std::cerr << numbers[i] << std::endl;
+    }
+    auto calculate = [&]() -> double {
+        double return_value = 0;
+        for (int i = 0; i < static_cast<int>(operations.size());) {
+            if (i + 1 < numbers.size()) {
+                numbers[i] = operations[i](numbers[i], numbers[i + 1]);
+                numbers.erase(numbers.begin() + i + 1);
+                operations.erase(operations.begin() + i);
+            } else {
+                operations.erase(operations.begin() + i);
+            }
+        }
+
+        return_value = numbers[0];
+        return return_value;
+    };
+    return calculate();
 }
 } // namespace maths

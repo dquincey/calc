@@ -18,6 +18,6 @@ class Textbox {
     Textbox();
     Textbox(int X1, int Y1, int X2, int Y2);
     Textbox(int X1, int Y1, int X2, int Y2, std::string newtext);
-    std::string *get_text();
+    const std::string &get_text() const;
 };
 } // namespace textbox

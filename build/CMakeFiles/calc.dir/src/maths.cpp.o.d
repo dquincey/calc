@@ -142,9 +142,38 @@ CMakeFiles/calc.dir/src/maths.cpp.o: /home/dtonmai/calc/src/maths.cpp \
  /usr/include/c++/16/bits/basic_ios.tcc \
  /usr/include/c++/16/bits/ostream_print.h \
  /usr/include/c++/16/bits/ostream.tcc /usr/include/c++/16/istream \
- /usr/include/c++/16/bits/istream.tcc /usr/include/c++/16/utility \
- /usr/include/c++/16/bits/stl_relops.h /usr/include/c++/16/vector \
- /usr/include/c++/16/bits/stl_uninitialized.h \
- /usr/include/c++/16/bits/stl_vector.h \
+ /usr/include/c++/16/bits/istream.tcc /usr/include/c++/16/regex \
+ /usr/include/c++/16/bitset /usr/include/c++/16/locale \
+ /usr/include/c++/16/bits/locale_facets_nonio.h /usr/include/c++/16/ctime \
+ /usr/include/c++/16/x86_64-pc-linux-gnu/bits/time_members.h \
+ /usr/include/c++/16/x86_64-pc-linux-gnu/bits/messages_members.h \
+ /usr/include/libintl.h /usr/include/c++/16/bits/codecvt.h \
+ /usr/include/c++/16/bits/locale_facets_nonio.tcc \
+ /usr/include/c++/16/bits/locale_conv.h /usr/include/c++/16/stack \
+ /usr/include/c++/16/deque /usr/include/c++/16/bits/stl_uninitialized.h \
+ /usr/include/c++/16/bits/stl_deque.h /usr/include/c++/16/bits/deque.tcc \
+ /usr/include/c++/16/bits/stl_stack.h \
+ /usr/include/c++/16/ext/aligned_buffer.h \
+ /usr/include/c++/16/bits/shared_ptr.h \
+ /usr/include/c++/16/bits/shared_ptr_base.h \
+ /usr/include/c++/16/bits/allocated_ptr.h \
+ /usr/include/c++/16/bits/refwrap.h /usr/include/c++/16/bits/unique_ptr.h \
+ /usr/include/c++/16/ext/concurrence.h \
+ /usr/include/c++/16/bits/std_function.h \
+ /usr/include/c++/16/bits/stl_tree.h \
+ /usr/include/c++/16/bits/node_handle.h \
+ /usr/include/c++/16/bits/stl_map.h /usr/include/c++/16/bits/stl_vector.h \
  /usr/include/c++/16/bits/stl_bvector.h \
- /usr/include/c++/16/bits/vector.tcc
+ /usr/include/c++/16/bits/vector.tcc \
+ /usr/include/c++/16/bits/regex_constants.h \
+ /usr/include/c++/16/bits/regex_error.h \
+ /usr/include/c++/16/bits/regex_automaton.h \
+ /usr/include/c++/16/bits/regex_automaton.tcc \
+ /usr/include/c++/16/bits/regex_scanner.h \
+ /usr/include/c++/16/bits/regex_scanner.tcc \
+ /usr/include/c++/16/bits/regex_compiler.h \
+ /usr/include/c++/16/bits/regex_compiler.tcc \
+ /usr/include/c++/16/bits/regex.h /usr/include/c++/16/bits/regex.tcc \
+ /usr/include/c++/16/bits/regex_executor.h \
+ /usr/include/c++/16/bits/regex_executor.tcc /usr/include/c++/16/utility \
+ /usr/include/c++/16/bits/stl_relops.h /usr/include/c++/16/vector

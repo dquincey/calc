@@ -41,5 +41,5 @@ void Textbox::clear() {
     text = "";
     cursor_position = 0;
 }
-std::string *Textbox::get_text() { return &text; }
+const std::string &Textbox::get_text() const { return text; }
 } // namespace textbox
