@@ -46,12 +46,9 @@ double divide(double a, double b) { return a / b; }
 double evaluate_string(std::string str) {
     std::vector<double> numbers = {};
     std::vector<double (*)(double, double)> operations;
-    bool is_digit = true;
-    if (std::isdigit(str[0])) {
-    }
     auto get_number = [&](int start) -> std::string {
         auto is_viable = [&](char ch) -> bool {
-            if (std::isdigit(ch) || ch == '.' || ch == '-') {
+            if (std::isdigit(ch) || ch == '.') {
                 return true;
             } else {
                 return false;
@@ -80,20 +77,20 @@ double evaluate_string(std::string str) {
             return true;
         }
     };
-    if (is_digit == true) {
-        for (int i = 0; i < static_cast<int>(str.length()); i++) {
-            if (!(std::isdigit(str[i]) || str[i] == '.')) {
-                continue;
-            }
-            std::string current_number = get_number(i);
-            if (is_neg(i)) {
-                i += current_number.length() - 1;
-                current_number.insert(current_number.begin(), '-');
-            } else {
-                i += current_number.length();
-            }
-            numbers.emplace_back(stod(current_number));
-            std::cerr << stod(current_number) << std::endl;
+    for (int i = 0; i < static_cast<int>(str.length()); i++) {
+        if (!(std::isdigit(str[i]) || str[i] == '.')) {
+            continue;
+        }
+        std::string current_number = get_number(i);
+        if (is_neg(i)) {
+            i += current_number.length();
+            current_number.insert(current_number.begin(), '-');
+        } else {
+            i += current_number.length();
+        }
+        numbers.emplace_back(stod(current_number));
+        std::cerr << stod(current_number) << std::endl;
+        if (i < static_cast<int>(str.length())) {
             switch (str[i]) {
             case '-':
                 operations.emplace_back(subtract);

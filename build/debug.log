@@ -1,9 +1,38 @@
 behind isn't -
 123
-addition detected
 numbers: 
 123
 behind isn't -
 123
+subtraction detected
+4
 numbers: 
 123
+numbers: 
+4
+behind isn't -
+1.23412e+06
+subtraction detected
+123123
+numbers: 
+1.23412e+06
+numbers: 
+123123
+behind isn't -
+1
+subtraction detected
+is a negative!
+-1
+numbers: 
+1
+numbers: 
+-1
+behind isn't -
+12
+addition detected
+is a negative!
+-3
+numbers: 
+12
+numbers: 
+-3
