@@ -4,7 +4,9 @@
 #include "termbox2.h"
 #include <algorithm>
 #include <cstdlib>
+#include <functional>
 #include <iostream>
+#include <iterator>
 #include <string>
 #include <type_traits>
 namespace stack {
@@ -67,13 +69,24 @@ void Stack::change_focus(int change) {
         focus = std::clamp(change + focus, 0, static_cast<int>(number_stack.size() - 1));
     }
 }
+void Stack::clamp_focus() {
+    if (focus >= static_cast<int>(number_stack.size())) {
+        focus = static_cast<int>(number_stack.size() - 1);
+    }
+    if (focus < 0) {
+        focus = 0;
+    }
+}
+
 void Stack::toggle_select_mode() {
     select_mode = !select_mode;
     if (select_mode == true) {
         select_origin = focus;
     }
 }
+
 const bool Stack::get_select_mode() const { return select_mode; }
+
 void Stack::move(int change) {
     int direction = change / std::abs(change);
     bool can_move = true;
@@ -103,6 +116,7 @@ void Stack::move(int change) {
     }
     change_focus(change);
 }
+
 void Stack::to_selected(double (*func)(double a, double b)) {
     if (number_stack.empty() || !select_mode) {
         return;
@@ -120,6 +134,28 @@ void Stack::to_selected(double (*func)(double a, double b)) {
     focus = lower;
     number_stack[focus] = current;
     toggle_select_mode();
+}
+
+void Stack::delete_current() {
+    if (!number_stack.empty()) {
+        number_stack.erase(number_stack.begin() + focus);
+    }
+}
+void Stack::to_selected(std::function<void()> func) {
+    if (number_stack.empty() || !select_mode) {
+        return;
+    }
+    int old_focus = focus;
+    auto [lower, higher] = std::minmax(old_focus, select_origin);
+    focus = higher;
+    for (; focus >= lower; change_focus(-1)) {
+        func();
+    }
+    focus = lower;
+    toggle_select_mode();
+}
+void Stack::delete_selected() {
+    to_selected([this]() { delete_current(); });
 }
 void Stack::do_operation(double (*func)(double a, double b)) {
     if (number_stack.empty()) {

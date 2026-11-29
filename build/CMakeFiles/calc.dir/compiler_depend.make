@@ -314,6 +314,7 @@ CMakeFiles/calc.dir/src/main.cpp.o: /home/dtonmai/calc/src/main.cpp \
   /usr/include/bits/wctype-wchar.h \
   /usr/include/bits/wordsize.h \
   /usr/include/bits/xopen_lim.h \
+  /usr/include/c++/16/array \
   /usr/include/c++/16/backward/binders.h \
   /usr/include/c++/16/bit \
   /usr/include/c++/16/bits/alloc_traits.h \
@@ -328,6 +329,7 @@ CMakeFiles/calc.dir/src/main.cpp.o: /home/dtonmai/calc/src/main.cpp \
   /usr/include/c++/16/bits/cpp_type_traits.h \
   /usr/include/c++/16/bits/cxxabi_forced.h \
   /usr/include/c++/16/bits/cxxabi_init_exception.h \
+  /usr/include/c++/16/bits/enable_special_members.h \
   /usr/include/c++/16/bits/erase_if.h \
   /usr/include/c++/16/bits/exception.h \
   /usr/include/c++/16/bits/exception_defines.h \
@@ -335,6 +337,8 @@ CMakeFiles/calc.dir/src/main.cpp.o: /home/dtonmai/calc/src/main.cpp \
   /usr/include/c++/16/bits/functexcept.h \
   /usr/include/c++/16/bits/functional_hash.h \
   /usr/include/c++/16/bits/hash_bytes.h \
+  /usr/include/c++/16/bits/hashtable.h \
+  /usr/include/c++/16/bits/hashtable_policy.h \
   /usr/include/c++/16/bits/invoke.h \
   /usr/include/c++/16/bits/ios_base.h \
   /usr/include/c++/16/bits/istream.tcc \
@@ -350,6 +354,7 @@ CMakeFiles/calc.dir/src/main.cpp.o: /home/dtonmai/calc/src/main.cpp \
   /usr/include/c++/16/bits/new_allocator.h \
   /usr/include/c++/16/bits/new_except.h \
   /usr/include/c++/16/bits/new_throw.h \
+  /usr/include/c++/16/bits/node_handle.h \
   /usr/include/c++/16/bits/ostream.h \
   /usr/include/c++/16/bits/ostream.tcc \
   /usr/include/c++/16/bits/ostream_insert.h \
@@ -358,8 +363,10 @@ CMakeFiles/calc.dir/src/main.cpp.o: /home/dtonmai/calc/src/main.cpp \
   /usr/include/c++/16/bits/predefined_ops.h \
   /usr/include/c++/16/bits/ptr_traits.h \
   /usr/include/c++/16/bits/range_access.h \
+  /usr/include/c++/16/bits/refwrap.h \
   /usr/include/c++/16/bits/requires_hosted.h \
   /usr/include/c++/16/bits/std_abs.h \
+  /usr/include/c++/16/bits/std_function.h \
   /usr/include/c++/16/bits/stdexcept_except.h \
   /usr/include/c++/16/bits/stdexcept_throw.h \
   /usr/include/c++/16/bits/stdexcept_throwfwd.h \
@@ -377,6 +384,7 @@ CMakeFiles/calc.dir/src/main.cpp.o: /home/dtonmai/calc/src/main.cpp \
   /usr/include/c++/16/bits/streambuf_iterator.h \
   /usr/include/c++/16/bits/string_view.tcc \
   /usr/include/c++/16/bits/stringfwd.h \
+  /usr/include/c++/16/bits/unordered_map.h \
   /usr/include/c++/16/bits/uses_allocator.h \
   /usr/include/c++/16/bits/uses_allocator_args.h \
   /usr/include/c++/16/bits/utility.h \
@@ -385,6 +393,7 @@ CMakeFiles/calc.dir/src/main.cpp.o: /home/dtonmai/calc/src/main.cpp \
   /usr/include/c++/16/cctype \
   /usr/include/c++/16/cerrno \
   /usr/include/c++/16/clocale \
+  /usr/include/c++/16/compare \
   /usr/include/c++/16/concepts \
   /usr/include/c++/16/cstddef \
   /usr/include/c++/16/cstdio \
@@ -394,11 +403,13 @@ CMakeFiles/calc.dir/src/main.cpp.o: /home/dtonmai/calc/src/main.cpp \
   /usr/include/c++/16/debug/assertions.h \
   /usr/include/c++/16/debug/debug.h \
   /usr/include/c++/16/exception \
+  /usr/include/c++/16/ext/aligned_buffer.h \
   /usr/include/c++/16/ext/alloc_traits.h \
   /usr/include/c++/16/ext/atomicity.h \
   /usr/include/c++/16/ext/numeric_traits.h \
   /usr/include/c++/16/ext/string_conversions.h \
   /usr/include/c++/16/ext/type_traits.h \
+  /usr/include/c++/16/functional \
   /usr/include/c++/16/initializer_list \
   /usr/include/c++/16/ios \
   /usr/include/c++/16/iosfwd \
@@ -416,6 +427,7 @@ CMakeFiles/calc.dir/src/main.cpp.o: /home/dtonmai/calc/src/main.cpp \
   /usr/include/c++/16/tuple \
   /usr/include/c++/16/type_traits \
   /usr/include/c++/16/typeinfo \
+  /usr/include/c++/16/unordered_map \
   /usr/include/c++/16/vector \
   /usr/include/c++/16/x86_64-pc-linux-gnu/bits/atomic_word.h \
   /usr/include/c++/16/x86_64-pc-linux-gnu/bits/c++allocator.h \
@@ -882,6 +894,7 @@ CMakeFiles/calc.dir/src/stack.cpp.o: /home/dtonmai/calc/src/stack.cpp \
   /usr/include/bits/wordsize.h \
   /usr/include/bits/xopen_lim.h \
   /usr/include/c++/16/algorithm \
+  /usr/include/c++/16/array \
   /usr/include/c++/16/backward/binders.h \
   /usr/include/c++/16/bit \
   /usr/include/c++/16/bits/algorithmfwd.h \
@@ -897,6 +910,7 @@ CMakeFiles/calc.dir/src/stack.cpp.o: /home/dtonmai/calc/src/stack.cpp \
   /usr/include/c++/16/bits/cpp_type_traits.h \
   /usr/include/c++/16/bits/cxxabi_forced.h \
   /usr/include/c++/16/bits/cxxabi_init_exception.h \
+  /usr/include/c++/16/bits/enable_special_members.h \
   /usr/include/c++/16/bits/erase_if.h \
   /usr/include/c++/16/bits/exception.h \
   /usr/include/c++/16/bits/exception_defines.h \
@@ -904,6 +918,8 @@ CMakeFiles/calc.dir/src/stack.cpp.o: /home/dtonmai/calc/src/stack.cpp \
   /usr/include/c++/16/bits/functexcept.h \
   /usr/include/c++/16/bits/functional_hash.h \
   /usr/include/c++/16/bits/hash_bytes.h \
+  /usr/include/c++/16/bits/hashtable.h \
+  /usr/include/c++/16/bits/hashtable_policy.h \
   /usr/include/c++/16/bits/invoke.h \
   /usr/include/c++/16/bits/ios_base.h \
   /usr/include/c++/16/bits/istream.tcc \
@@ -919,6 +935,7 @@ CMakeFiles/calc.dir/src/stack.cpp.o: /home/dtonmai/calc/src/stack.cpp \
   /usr/include/c++/16/bits/new_allocator.h \
   /usr/include/c++/16/bits/new_except.h \
   /usr/include/c++/16/bits/new_throw.h \
+  /usr/include/c++/16/bits/node_handle.h \
   /usr/include/c++/16/bits/ostream.h \
   /usr/include/c++/16/bits/ostream.tcc \
   /usr/include/c++/16/bits/ostream_insert.h \
@@ -927,8 +944,10 @@ CMakeFiles/calc.dir/src/stack.cpp.o: /home/dtonmai/calc/src/stack.cpp \
   /usr/include/c++/16/bits/predefined_ops.h \
   /usr/include/c++/16/bits/ptr_traits.h \
   /usr/include/c++/16/bits/range_access.h \
+  /usr/include/c++/16/bits/refwrap.h \
   /usr/include/c++/16/bits/requires_hosted.h \
   /usr/include/c++/16/bits/std_abs.h \
+  /usr/include/c++/16/bits/std_function.h \
   /usr/include/c++/16/bits/stdexcept_except.h \
   /usr/include/c++/16/bits/stdexcept_throw.h \
   /usr/include/c++/16/bits/stdexcept_throwfwd.h \
@@ -945,11 +964,13 @@ CMakeFiles/calc.dir/src/stack.cpp.o: /home/dtonmai/calc/src/stack.cpp \
   /usr/include/c++/16/bits/stl_tempbuf.h \
   /usr/include/c++/16/bits/stl_uninitialized.h \
   /usr/include/c++/16/bits/stl_vector.h \
+  /usr/include/c++/16/bits/stream_iterator.h \
   /usr/include/c++/16/bits/streambuf.tcc \
   /usr/include/c++/16/bits/streambuf_iterator.h \
   /usr/include/c++/16/bits/string_view.tcc \
   /usr/include/c++/16/bits/stringfwd.h \
   /usr/include/c++/16/bits/uniform_int_dist.h \
+  /usr/include/c++/16/bits/unordered_map.h \
   /usr/include/c++/16/bits/uses_allocator.h \
   /usr/include/c++/16/bits/uses_allocator_args.h \
   /usr/include/c++/16/bits/utility.h \
@@ -958,6 +979,7 @@ CMakeFiles/calc.dir/src/stack.cpp.o: /home/dtonmai/calc/src/stack.cpp \
   /usr/include/c++/16/cctype \
   /usr/include/c++/16/cerrno \
   /usr/include/c++/16/clocale \
+  /usr/include/c++/16/compare \
   /usr/include/c++/16/concepts \
   /usr/include/c++/16/cstddef \
   /usr/include/c++/16/cstdio \
@@ -967,16 +989,19 @@ CMakeFiles/calc.dir/src/stack.cpp.o: /home/dtonmai/calc/src/stack.cpp \
   /usr/include/c++/16/debug/assertions.h \
   /usr/include/c++/16/debug/debug.h \
   /usr/include/c++/16/exception \
+  /usr/include/c++/16/ext/aligned_buffer.h \
   /usr/include/c++/16/ext/alloc_traits.h \
   /usr/include/c++/16/ext/atomicity.h \
   /usr/include/c++/16/ext/numeric_traits.h \
   /usr/include/c++/16/ext/string_conversions.h \
   /usr/include/c++/16/ext/type_traits.h \
+  /usr/include/c++/16/functional \
   /usr/include/c++/16/initializer_list \
   /usr/include/c++/16/ios \
   /usr/include/c++/16/iosfwd \
   /usr/include/c++/16/iostream \
   /usr/include/c++/16/istream \
+  /usr/include/c++/16/iterator \
   /usr/include/c++/16/new \
   /usr/include/c++/16/ostream \
   /usr/include/c++/16/pstl/execution_defs.h \
@@ -991,6 +1016,7 @@ CMakeFiles/calc.dir/src/stack.cpp.o: /home/dtonmai/calc/src/stack.cpp \
   /usr/include/c++/16/tuple \
   /usr/include/c++/16/type_traits \
   /usr/include/c++/16/typeinfo \
+  /usr/include/c++/16/unordered_map \
   /usr/include/c++/16/vector \
   /usr/include/c++/16/x86_64-pc-linux-gnu/bits/atomic_word.h \
   /usr/include/c++/16/x86_64-pc-linux-gnu/bits/c++allocator.h \
@@ -1422,6 +1448,8 @@ CMakeFiles/calc.dir/src/stack.cpp.o:
 
 /home/dtonmai/calc/src/textbox.cpp:
 
+/usr/include/c++/16/bits/stream_iterator.h:
+
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/messages_members.h:
 
 /usr/include/c++/16/locale:
@@ -1458,10 +1486,6 @@ CMakeFiles/calc.dir/src/stack.cpp.o:
 
 /usr/include/c++/16/bits/regex.tcc:
 
-/usr/include/c++/16/bits/refwrap.h:
-
-/usr/include/c++/16/bits/node_handle.h:
-
 /usr/include/c++/16/bits/locale_facets_nonio.h:
 
 /usr/include/c++/16/bits/locale_conv.h:
@@ -1486,8 +1510,6 @@ CMakeFiles/calc.dir/src/stack.cpp.o:
 
 /usr/include/sched.h:
 
-/usr/include/pthread.h:
-
 /usr/include/locale.h:
 
 /usr/include/c++/16/bits/stl_tempbuf.h:
@@ -1508,8 +1530,6 @@ CMakeFiles/calc.dir/src/maths.cpp.o:
 
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/c++allocator.h:
 
-/usr/include/c++/16/x86_64-pc-linux-gnu/bits/atomic_word.h:
-
 /usr/include/c++/16/vector:
 
 /usr/include/c++/16/typeinfo:
@@ -1528,7 +1548,7 @@ CMakeFiles/calc.dir/src/maths.cpp.o:
 
 /usr/include/c++/16/ios:
 
-/usr/include/c++/16/ext/alloc_traits.h:
+/usr/include/c++/16/functional:
 
 /usr/include/c++/16/exception:
 
@@ -1544,7 +1564,27 @@ CMakeFiles/calc.dir/src/maths.cpp.o:
 
 /usr/include/c++/16/cstddef:
 
+/usr/include/pthread.h:
+
+/usr/include/c++/16/compare:
+
 /usr/include/c++/16/cerrno:
+
+/usr/include/c++/16/bits/version.h:
+
+/usr/include/c++/16/bits/utility.h:
+
+/usr/include/c++/16/bits/uses_allocator_args.h:
+
+/usr/include/c++/16/ext/alloc_traits.h:
+
+/usr/include/c++/16/bits/unordered_map.h:
+
+/usr/include/c++/16/bits/shared_ptr.h:
+
+/usr/include/c++/16/bits/regex_automaton.h:
+
+/usr/include/c++/16/bits/stringfwd.h:
 
 /usr/include/bits/timesize.h:
 
@@ -1560,9 +1600,11 @@ CMakeFiles/calc.dir/src/maths.cpp.o:
 
 /usr/include/bits/types/struct_statx_timestamp.h:
 
-/usr/include/bits/types/sigval_t.h:
+/usr/include/c++/16/cctype:
 
-/usr/include/c++/16/bits/uses_allocator_args.h:
+/usr/include/bits/types/struct_iovec.h:
+
+/usr/include/bits/types/sigval_t.h:
 
 /usr/include/bits/types/sigevent_t.h:
 
@@ -1627,6 +1669,8 @@ CMakeFiles/calc.dir/src/maths.cpp.o:
 /usr/include/bits/struct_stat.h:
 
 /usr/include/bits/types/time_t.h:
+
+/usr/include/c++/16/unordered_map:
 
 /usr/include/c++/16/bits/localefwd.h:
 
@@ -1780,6 +1824,8 @@ CMakeFiles/calc.dir/src/draw.cpp.o:
 
 /usr/include/alloca.h:
 
+/usr/include/c++/16/bits/hashtable.h:
+
 /usr/include/bits/posix2_lim.h:
 
 /usr/include/bits/types/stack_t.h:
@@ -1850,8 +1896,6 @@ CMakeFiles/calc.dir/src/draw.cpp.o:
 
 /usr/include/c++/16/bit:
 
-/usr/include/bits/floatn-common.h:
-
 /usr/include/c++/16/bits/vector.tcc:
 
 /usr/include/bits/floatn.h:
@@ -1909,8 +1953,6 @@ CMakeFiles/calc.dir/src/draw.cpp.o:
 /usr/include/bits/types/struct_timeval.h:
 
 /usr/include/c++/16/pstl/pstl_config.h:
-
-/usr/include/c++/16/bits/ostream_print.h:
 
 /usr/include/bits/local_lim.h:
 
@@ -1998,11 +2040,11 @@ CMakeFiles/calc.dir/src/draw.cpp.o:
 
 /usr/include/linux/stddef.h:
 
-/usr/include/c++/16/bits/shared_ptr.h:
+/usr/include/c++/16/bits/ostream_print.h:
 
-/usr/include/c++/16/bits/regex_automaton.h:
+/usr/include/c++/16/bits/hashtable_policy.h:
 
-/usr/include/c++/16/bits/stringfwd.h:
+/usr/include/c++/16/bits/refwrap.h:
 
 /usr/include/c++/16/system_error:
 
@@ -2027,6 +2069,10 @@ CMakeFiles/calc.dir/src/draw.cpp.o:
 /usr/include/stdlib.h:
 
 /usr/include/string.h:
+
+/usr/include/bits/floatn-common.h:
+
+/usr/include/c++/16/bits/enable_special_members.h:
 
 /usr/include/c++/16/bits/ptr_traits.h:
 
@@ -2080,7 +2126,13 @@ CMakeFiles/calc.dir/src/draw.cpp.o:
 
 /usr/include/c++/16/bits/cxxabi_forced.h:
 
+/usr/include/c++/16/iterator:
+
 /usr/include/bits/types/struct_tm.h:
+
+/usr/include/c++/16/x86_64-pc-linux-gnu/bits/atomic_word.h:
+
+/usr/include/c++/16/array:
 
 /usr/include/termios.h:
 
@@ -2100,8 +2152,6 @@ CMakeFiles/calc.dir/src/draw.cpp.o:
 
 /usr/include/c++/16/bits/hash_bytes.h:
 
-/usr/include/c++/16/bits/utility.h:
-
 /usr/include/c++/16/bits/functexcept.h:
 
 /usr/include/c++/16/bits/stdexcept_throwfwd.h:
@@ -2109,10 +2159,6 @@ CMakeFiles/calc.dir/src/draw.cpp.o:
 /home/dtonmai/calc/src/textbox.hpp:
 
 /usr/include/c++/16/bits/invoke.h:
-
-/usr/include/bits/types/struct_iovec.h:
-
-/usr/include/c++/16/cctype:
 
 /usr/include/c++/16/bits/ios_base.h:
 
@@ -2129,6 +2175,8 @@ CMakeFiles/calc.dir/src/draw.cpp.o:
 /usr/include/c++/16/bits/new_allocator.h:
 
 /usr/include/c++/16/bits/new_except.h:
+
+/usr/include/c++/16/bits/node_handle.h:
 
 /usr/include/c++/16/bits/postypes.h:
 
@@ -2147,5 +2195,3 @@ CMakeFiles/calc.dir/src/draw.cpp.o:
 /usr/include/c++/16/bits/stl_pair.h:
 
 /usr/include/c++/16/bits/streambuf_iterator.h:
-
-/usr/include/c++/16/bits/version.h:

@@ -1,3 +1,12 @@
+/*
+TODO basically right.... here's the list of features
+- BIDMAS
+- exponent operations
+- deletion
+- undo tree
+- being able to keep things as expressions. (and fractions)
+- being able to yank things
+*/
 #include <cctype>
 #define TB_IMPL
 #include "draw.hpp"
@@ -36,7 +45,16 @@ int main() {
             }
         }
         if (ev.key == TB_KEY_BACKSPACE || ev.key == TB_KEY_BACKSPACE2) {
-            text_box.backspace();
+            if (!text_box.get_text().empty()) {
+                text_box.backspace();
+            } else {
+                if (number_stack.get_select_mode() == true) {
+                    number_stack.delete_selected();
+                } else {
+                    number_stack.delete_current();
+                }
+                number_stack.change_focus(-1);
+            }
         }
         if (ev.ch == 'j' || ev.key == TB_KEY_ARROW_DOWN) {
             number_stack.change_focus(1);
@@ -51,7 +69,7 @@ int main() {
         if (ev.ch == 'K') {
             number_stack.move(-1);
         }
-        if (ev.ch == 'v') {
+        if (ev.ch == 'v' || ev.ch == 'V') {
             number_stack.toggle_select_mode();
         }
         if (ev.key == TB_KEY_ARROW_LEFT) {
@@ -72,6 +90,14 @@ int main() {
         if (ev.ch == 's') {
             number_stack.do_operation(maths::subtract);
         }
+        if (ev.ch == 'D') {
+            if (number_stack.get_select_mode() == true) {
+                number_stack.delete_selected();
+            } else {
+                number_stack.delete_current();
+            }
+        }
+        number_stack.clamp_focus();
         tb_clear();
         text_box.render();
         number_stack.render();
