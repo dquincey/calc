@@ -5,9 +5,9 @@ I like the concept of the declare first, do later mindset, where you note down a
 rearrange it in order to do things in the right order.
 Emacs' calc doesn't *really* emulate this. So I'm gonna try do it myself using **termbox2** and c++.
 
-Problem is, it currently doesn't really do anything. That's because I was initially planning to try to do this in *rust* with *ratatui*. But 
+ I was initially planning to try to do this in *rust* with *ratatui*. But 
 that didn't seem to be as intuitive as I'd hoped (Changed my mind more that half way through). So I'm sticking to c++. I tried things _FTXUI_ but now I've decided on the
-more barebones *termbox2*. FTXUI meant I had to spend more time learning, but now, I can spend more time doing, so hopefully progress will be faster!.  
+more barebones *termbox2* and it's been going quite well.  
 
 <img width="1660" height="1344" alt="image" src="https://github.com/user-attachments/assets/4886f12a-8f96-4408-8707-7d99edc4a56f" />
 
