@@ -9,7 +9,7 @@ Problem is, it currently doesn't really do anything. That's because I was initia
 that didn't seem to be as intuitive as I'd hoped (Changed my mind more that half way through). So I'm sticking to c++. I tried things _FTXUI_ but now I've decided on the
 more barebones *termbox2*. FTXUI meant I had to spend more time learning, but now, I can spend more time doing, so hopefully progress will be faster!.  
 
-<img width="1672" height="1323" alt="image" src="https://github.com/user-attachments/assets/19f0e1ad-a16c-48a9-a91e-e73cde3406a5" />
+<img width="1660" height="1344" alt="image" src="https://github.com/user-attachments/assets/4886f12a-8f96-4408-8707-7d99edc4a56f" />
 
 ## List of features
  - Moving parts on the stack
