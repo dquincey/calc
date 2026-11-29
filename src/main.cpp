@@ -1,8 +1,7 @@
 /*
 TODO basically right.... here's the list of features
-- BIDMAS
+- brackets
 - exponent operations
-- deletion
 - undo tree
 - being able to keep things as expressions. (and fractions)
 - being able to yank things
