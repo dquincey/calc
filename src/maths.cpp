@@ -160,6 +160,12 @@ double evaluate_string(std::string str) {
         pair(int new_open) { open = new_open; }
     };
     std::vector<pair> bracket_pairs;
+
+    for (int i = 0; i < static_cast<int>(str.size()); i++) {
+        if (str[i] == '(' && i - 1 >= 0 && std::isdigit(str[i - 1])) {
+            str.insert(str.begin() + i, '*');
+        }
+    }
     std::vector<int> priority;
     int current_level = 0;
     int max_level = 0;
@@ -180,7 +186,7 @@ double evaluate_string(std::string str) {
         for (pair i : bracket_pairs) {
             if (i.level == j && i.close.has_value()) {
                 std::string bracketed_string = str.substr(i.open.value() + 1, i.close.value() - i.open.value() - 1);
-                str.replace(i.open.value(), i.close.value() - i.open.value(),
+                str.replace(i.open.value(), i.close.value() - i.open.value() + 1,
                             std::to_string(evaluate_expression(bracketed_string)));
             }
         }
