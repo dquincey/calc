@@ -1,10 +1,14 @@
 #include "textbox.hpp"
 #include <algorithm>
 #include <cctype>
+#include <cmath>
 #include <cstdlib>
 #include <iostream>
+#include <math.h>
+#include <optional>
 #include <regex>
 #include <string>
+#include <tuple>
 #include <utility>
 #include <vector>
 namespace maths {
@@ -43,7 +47,9 @@ double add(double a, double b) { return a + b; }
 double subtract(double a, double b) { return a - b; }
 double multiply(double a, double b) { return a * b; }
 double divide(double a, double b) { return a / b; }
-double evaluate_string(std::string str) {
+double power(double a, double b) { return std::pow(a, b); }
+
+double evaluate_expression(std::string str) {
     std::vector<double> numbers = {};
     std::vector<double (*)(double, double)> operations;
     auto get_number = [&](int start) -> std::string {
@@ -100,6 +106,9 @@ double evaluate_string(std::string str) {
             case '*':
                 operations.emplace_back(multiply);
                 break;
+            case '^':
+                operations.emplace_back(power);
+                break;
             }
         }
     }
@@ -115,6 +124,13 @@ double evaluate_string(std::string str) {
             }
             operations.erase(operations.begin() + i);
         };
+        for (int i = 0; i < static_cast<int>(operations.size());) {
+            if (operations[i] == &power) {
+                do_operation(i);
+            } else {
+                i++;
+            }
+        }
         for (int i = 0; i < static_cast<int>(operations.size());) {
             if (operations[i] == &multiply || operations[i] == &divide) {
                 do_operation(i);
@@ -134,5 +150,36 @@ double evaluate_string(std::string str) {
         return return_value;
     };
     return calculate();
+}
+
+void evaluate_string(std::string str) {
+    std::cerr << str << std::endl;
+    std::vector<std::string> bracketed;
+    struct pair {
+        std::optional<int> open;
+        std::optional<int> close;
+        int level;
+        pair(int new_open) { open = new_open; }
+    };
+    std::vector<pair> bracket_pairs;
+    std::vector<int> priority;
+    int current_level;
+    for (int i = 0; i < static_cast<int>(str.length()); i++) {
+        if (str[i] == '(') {
+            bracket_pairs.emplace_back(pair{i});
+            priority.emplace_back(static_cast<int>(bracket_pairs.size() - 1));
+        } else if (str[i] == ')') {
+            bracket_pairs[priority.back()].close = i;
+            priority.pop_back();
+        }
+    }
+    for (pair i : bracket_pairs) {
+        if (i.close.has_value()) {
+            bracketed.emplace_back(str.substr(i.open.value() + 1, i.close.value() - i.open.value() - 1));
+        }
+    }
+    for (std::string i : bracketed) {
+        std::cerr << i << std::endl;
+    }
 }
 } // namespace maths

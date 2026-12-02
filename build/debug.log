@@ -1,54 +1,7 @@
-focus: 0
-lower: 0
-focus: 0
-deleting: 0
-focus: 5
-lower: 2
-focus: 5
-deleting: 5
-lower: 2
-focus: 4
-deleting: 4
-lower: 2
-focus: 3
-deleting: 3
-lower: 2
-focus: 2
-deleting: 2
-focus: 2
-lower: 1
-focus: 2
-deleting: 2
-lower: 1
-focus: 1
-deleting: 1
-focus: 1
-lower: 0
-focus: 1
-deleting: 1
-lower: 0
-focus: 0
-deleting: 0
-focus: 7
-lower: 4
-focus: 7
-deleting: 7
-lower: 4
-focus: 6
-deleting: 6
-lower: 4
-focus: 5
-deleting: 5
-lower: 4
-focus: 4
-deleting: 4
-focus: 4
-lower: 2
-focus: 4
-deleting: 4
-lower: 2
-focus: 3
-deleting: 3
-lower: 2
-focus: 2
-deleting: 2
+(hi)(hello)(
+opening_bracket at: 0
+closing_bracket at: 3
+opening_bracket at: 4
+closing_bracket at: 10
+opening_bracket at: 11
+/usr/include/c++/16/bits/stl_vector.h:1253: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = int; _Alloc = std::allocator<int>; reference = int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.

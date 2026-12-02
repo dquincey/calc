@@ -1,7 +1,9 @@
 /*
 TODO basically right.... here's the list of features
 - brackets
-- exponent operations
+- square root
+- be able to put an operation on the end and it do that operation
+- be able to edit things in the stack
 - undo tree
 - being able to keep things as expressions. (and fractions)
 - being able to yank things
@@ -17,6 +19,7 @@ TODO basically right.... here's the list of features
 #include <string>
 
 int main() {
+    maths::evaluate_string("hi(hello)");
     tb_init();
     tb_event ev;
     tb_clear();
@@ -32,14 +35,14 @@ int main() {
             break;
         }
         if (ev.ch != 0) {
-            if (ev.ch == '-' || ev.ch == '.' || std::isdigit(ev.ch) || ev.ch == '+' || ev.ch == '*' || ev.ch == '/') {
+            if (ev.ch == '-' || ev.ch == '.' || std::isdigit(ev.ch) || ev.ch == '+' || ev.ch == '*' || ev.ch == '/' ||
+                ev.ch == '(' || ev.ch == ')' || ev.ch == '^') {
                 text_box.push_char(ev.ch);
             }
         }
         if (ev.key == TB_KEY_ENTER) {
             if (text_box.get_text() != "") {
-                // number_stack.push_stack(text_box.get_text());
-                number_stack.push_stack(maths::evaluate_string(text_box.get_text()));
+                number_stack.push_stack(maths::evaluate_expression(text_box.get_text()));
                 text_box.clear();
             }
         }
@@ -88,6 +91,9 @@ int main() {
         }
         if (ev.ch == 's') {
             number_stack.do_operation(maths::subtract);
+        }
+        if (ev.ch == 'p') {
+            number_stack.do_operation(maths::power);
         }
         if (ev.ch == 'D') {
             if (number_stack.get_select_mode() == true) {

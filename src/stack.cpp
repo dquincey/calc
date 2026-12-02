@@ -145,11 +145,11 @@ void Stack::to_selected(std::function<void()> func) {
     if (number_stack.empty() || !select_mode) {
         return;
     }
-    int old_focus = focus;
-    auto [lower, higher] = std::minmax(old_focus, select_origin);
+    auto [lower, higher] = std::minmax({focus, select_origin});
     focus = higher;
-    for (; focus >= lower; change_focus(-1)) {
+    while (focus >= lower) {
         func();
+        focus--;
     }
     focus = lower;
     toggle_select_mode();

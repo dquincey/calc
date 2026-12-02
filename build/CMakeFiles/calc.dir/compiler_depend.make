@@ -513,9 +513,19 @@ CMakeFiles/calc.dir/src/maths.cpp.o: /home/dtonmai/calc/src/maths.cpp \
   /usr/include/bits/errno.h \
   /usr/include/bits/floatn-common.h \
   /usr/include/bits/floatn.h \
+  /usr/include/bits/flt-eval-method.h \
+  /usr/include/bits/fp-fast.h \
+  /usr/include/bits/fp-logb.h \
+  /usr/include/bits/iscanonical.h \
   /usr/include/bits/libc-header-start.h \
+  /usr/include/bits/libm-simd-decl-stubs.h \
   /usr/include/bits/locale.h \
   /usr/include/bits/long-double.h \
+  /usr/include/bits/math-vector.h \
+  /usr/include/bits/mathcalls-helper-functions.h \
+  /usr/include/bits/mathcalls-macros.h \
+  /usr/include/bits/mathcalls-narrow.h \
+  /usr/include/bits/mathcalls.h \
   /usr/include/bits/pthread_stack_min-dynamic.h \
   /usr/include/bits/pthreadtypes-arch.h \
   /usr/include/bits/pthreadtypes.h \
@@ -583,6 +593,7 @@ CMakeFiles/calc.dir/src/maths.cpp.o: /home/dtonmai/calc/src/maths.cpp \
   /usr/include/c++/16/bits/cxxabi_forced.h \
   /usr/include/c++/16/bits/cxxabi_init_exception.h \
   /usr/include/c++/16/bits/deque.tcc \
+  /usr/include/c++/16/bits/enable_special_members.h \
   /usr/include/c++/16/bits/erase_if.h \
   /usr/include/c++/16/bits/exception.h \
   /usr/include/c++/16/bits/exception_defines.h \
@@ -633,6 +644,7 @@ CMakeFiles/calc.dir/src/maths.cpp.o: /home/dtonmai/calc/src/maths.cpp \
   /usr/include/c++/16/bits/requires_hosted.h \
   /usr/include/c++/16/bits/shared_ptr.h \
   /usr/include/c++/16/bits/shared_ptr_base.h \
+  /usr/include/c++/16/bits/specfun.h \
   /usr/include/c++/16/bits/std_abs.h \
   /usr/include/c++/16/bits/std_function.h \
   /usr/include/c++/16/bits/stdexcept_except.h \
@@ -671,6 +683,7 @@ CMakeFiles/calc.dir/src/maths.cpp.o: /home/dtonmai/calc/src/maths.cpp \
   /usr/include/c++/16/cctype \
   /usr/include/c++/16/cerrno \
   /usr/include/c++/16/clocale \
+  /usr/include/c++/16/cmath \
   /usr/include/c++/16/concepts \
   /usr/include/c++/16/cstddef \
   /usr/include/c++/16/cstdio \
@@ -694,8 +707,11 @@ CMakeFiles/calc.dir/src/maths.cpp.o: /home/dtonmai/calc/src/maths.cpp \
   /usr/include/c++/16/iosfwd \
   /usr/include/c++/16/iostream \
   /usr/include/c++/16/istream \
+  /usr/include/c++/16/limits \
   /usr/include/c++/16/locale \
+  /usr/include/c++/16/math.h \
   /usr/include/c++/16/new \
+  /usr/include/c++/16/optional \
   /usr/include/c++/16/ostream \
   /usr/include/c++/16/pstl/execution_defs.h \
   /usr/include/c++/16/pstl/glue_algorithm_defs.h \
@@ -707,6 +723,18 @@ CMakeFiles/calc.dir/src/maths.cpp.o: /home/dtonmai/calc/src/maths.cpp \
   /usr/include/c++/16/string \
   /usr/include/c++/16/string_view \
   /usr/include/c++/16/system_error \
+  /usr/include/c++/16/tr1/bessel_function.tcc \
+  /usr/include/c++/16/tr1/beta_function.tcc \
+  /usr/include/c++/16/tr1/ell_integral.tcc \
+  /usr/include/c++/16/tr1/exp_integral.tcc \
+  /usr/include/c++/16/tr1/gamma.tcc \
+  /usr/include/c++/16/tr1/hypergeometric.tcc \
+  /usr/include/c++/16/tr1/legendre_function.tcc \
+  /usr/include/c++/16/tr1/modified_bessel_func.tcc \
+  /usr/include/c++/16/tr1/poly_hermite.tcc \
+  /usr/include/c++/16/tr1/poly_laguerre.tcc \
+  /usr/include/c++/16/tr1/riemann_zeta.tcc \
+  /usr/include/c++/16/tr1/special_function_util.h \
   /usr/include/c++/16/tuple \
   /usr/include/c++/16/type_traits \
   /usr/include/c++/16/typeinfo \
@@ -739,6 +767,7 @@ CMakeFiles/calc.dir/src/maths.cpp.o: /home/dtonmai/calc/src/maths.cpp \
   /usr/include/linux/stddef.h \
   /usr/include/linux/types.h \
   /usr/include/locale.h \
+  /usr/include/math.h \
   /usr/include/pthread.h \
   /usr/include/sched.h \
   /usr/include/stdc-predef.h \
@@ -1416,8 +1445,6 @@ calc: /usr/lib/Scrt1.o \
   CMakeFiles/calc.dir/src/textbox.cpp.o
 
 
-CMakeFiles/calc.dir/src/textbox.cpp.o:
-
 CMakeFiles/calc.dir/src/main.cpp.o:
 
 /usr/lib/libmvec.so.1:
@@ -1426,21 +1453,11 @@ CMakeFiles/calc.dir/src/main.cpp.o:
 
 /usr/lib/libc_nonshared.a:
 
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so:
-
-CMakeFiles/calc.dir/src/stack.cpp.o:
-
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so:
-
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a:
-
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic.so:
 
 /usr/lib/libm.so:
 
 /usr/lib/libgcc_s.so.1:
-
-/usr/lib/crtn.o:
 
 /usr/lib/crti.o:
 
@@ -1452,13 +1469,33 @@ CMakeFiles/calc.dir/src/stack.cpp.o:
 
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/messages_members.h:
 
+/usr/include/c++/16/tr1/special_function_util.h:
+
+/usr/include/c++/16/tr1/poly_laguerre.tcc:
+
+CMakeFiles/calc.dir/src/stack.cpp.o:
+
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so:
+
+/usr/include/c++/16/tr1/modified_bessel_func.tcc:
+
+/usr/lib/crtn.o:
+
+/usr/include/c++/16/tr1/legendre_function.tcc:
+
+/usr/include/c++/16/tr1/beta_function.tcc:
+
 /usr/include/c++/16/locale:
+
+/usr/include/c++/16/limits:
 
 /usr/include/c++/16/ext/concurrence.h:
 
 /usr/include/c++/16/deque:
 
 /usr/include/c++/16/ctime:
+
+/usr/include/c++/16/cmath:
 
 /usr/include/c++/16/bits/unique_ptr.h:
 
@@ -1468,7 +1505,11 @@ CMakeFiles/calc.dir/src/stack.cpp.o:
 
 /usr/include/c++/16/bits/stl_map.h:
 
+/usr/include/c++/16/optional:
+
 /usr/include/c++/16/bits/stl_algo.h:
+
+/usr/include/math.h:
 
 /usr/include/c++/16/bits/regex_scanner.tcc:
 
@@ -1498,13 +1539,39 @@ CMakeFiles/calc.dir/src/stack.cpp.o:
 
 /usr/include/c++/16/bits/allocated_ptr.h:
 
+/usr/include/c++/16/algorithm:
+
+/usr/include/bits/mathcalls.h:
+
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic.so:
+
+/usr/include/bits/mathcalls-macros.h:
+
+/usr/include/c++/16/bits/specfun.h:
+
+/usr/include/bits/mathcalls-helper-functions.h:
+
+/usr/include/c++/16/tr1/bessel_function.tcc:
+
 /usr/include/c++/16/bits/algorithmfwd.h:
 
-/usr/include/c++/16/algorithm:
+/usr/include/bits/libm-simd-decl-stubs.h:
+
+CMakeFiles/calc.dir/src/textbox.cpp.o:
+
+/usr/include/bits/iscanonical.h:
+
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so:
+
+/usr/include/bits/flt-eval-method.h:
 
 /usr/include/time.h:
 
 /usr/include/sys/single_threaded.h:
+
+/usr/include/c++/16/tr1/hypergeometric.tcc:
+
+/usr/include/bits/fp-fast.h:
 
 /usr/include/wctype.h:
 
@@ -1524,9 +1591,13 @@ CMakeFiles/calc.dir/src/stack.cpp.o:
 
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/error_constants.h:
 
+/usr/include/c++/16/tr1/ell_integral.tcc:
+
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/ctype_base.h:
 
 CMakeFiles/calc.dir/src/maths.cpp.o:
+
+/usr/include/c++/16/math.h:
 
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/c++allocator.h:
 
@@ -1712,6 +1783,8 @@ CMakeFiles/calc.dir/src/maths.cpp.o:
 
 /usr/include/c++/16/bits/move.h:
 
+/usr/include/c++/16/tr1/poly_hermite.tcc:
+
 /usr/include/bits/types/error_t.h:
 
 /usr/include/linux/close_range.h:
@@ -1850,6 +1923,8 @@ CMakeFiles/calc.dir/src/draw.cpp.o:
 
 /usr/include/asm-generic/types.h:
 
+/usr/include/bits/math-vector.h:
+
 /usr/include/bits/uio_lim.h:
 
 /usr/include/c++/16/bits/stl_relops.h:
@@ -1972,6 +2047,8 @@ CMakeFiles/calc.dir/src/draw.cpp.o:
 
 /usr/include/c++/16/bits/exception_defines.h:
 
+/usr/include/c++/16/tr1/riemann_zeta.tcc:
+
 /usr/include/c++/16/initializer_list:
 
 /usr/include/bits/types/struct_sigstack.h:
@@ -1989,6 +2066,8 @@ CMakeFiles/calc.dir/src/draw.cpp.o:
 /usr/include/sys/ucontext.h:
 
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/os_defines.h:
+
+/usr/include/bits/fp-logb.h:
 
 /usr/include/linux/ioctl.h:
 
@@ -2044,6 +2123,8 @@ CMakeFiles/calc.dir/src/draw.cpp.o:
 
 /usr/include/c++/16/bits/hashtable_policy.h:
 
+/usr/include/bits/mathcalls-narrow.h:
+
 /usr/include/c++/16/bits/refwrap.h:
 
 /usr/include/c++/16/system_error:
@@ -2069,6 +2150,8 @@ CMakeFiles/calc.dir/src/draw.cpp.o:
 /usr/include/stdlib.h:
 
 /usr/include/string.h:
+
+/usr/include/c++/16/tr1/exp_integral.tcc:
 
 /usr/include/bits/floatn-common.h:
 
@@ -2143,6 +2226,8 @@ CMakeFiles/calc.dir/src/draw.cpp.o:
 /usr/include/c++/16/bits/basic_ios.tcc:
 
 /usr/include/c++/16/bits/basic_string.h:
+
+/usr/include/c++/16/tr1/gamma.tcc:
 
 /home/dtonmai/calc/src/termbox2.h:
 
