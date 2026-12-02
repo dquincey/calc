@@ -152,9 +152,7 @@ double evaluate_expression(std::string str) {
     return calculate();
 }
 
-void evaluate_string(std::string str) {
-    std::cerr << str << std::endl;
-    std::vector<std::string> bracketed;
+double evaluate_string(std::string str) {
     struct pair {
         std::optional<int> open;
         std::optional<int> close;
@@ -163,23 +161,30 @@ void evaluate_string(std::string str) {
     };
     std::vector<pair> bracket_pairs;
     std::vector<int> priority;
-    int current_level;
+    int current_level = 0;
+    int max_level = 0;
     for (int i = 0; i < static_cast<int>(str.length()); i++) {
         if (str[i] == '(') {
+            current_level++;
+            max_level++;
             bracket_pairs.emplace_back(pair{i});
             priority.emplace_back(static_cast<int>(bracket_pairs.size() - 1));
-        } else if (str[i] == ')') {
+            bracket_pairs.back().level = current_level;
+        } else if (str[i] == ')' && !bracket_pairs.empty()) {
             bracket_pairs[priority.back()].close = i;
             priority.pop_back();
+            current_level--;
         }
     }
-    for (pair i : bracket_pairs) {
-        if (i.close.has_value()) {
-            bracketed.emplace_back(str.substr(i.open.value() + 1, i.close.value() - i.open.value() - 1));
+    for (int j = max_level; j > 0; j--) {
+        for (pair i : bracket_pairs) {
+            if (i.level == j && i.close.has_value()) {
+                std::string bracketed_string = str.substr(i.open.value() + 1, i.close.value() - i.open.value() - 1);
+                str.replace(i.open.value(), i.close.value() - i.open.value(),
+                            std::to_string(evaluate_expression(bracketed_string)));
+            }
         }
     }
-    for (std::string i : bracketed) {
-        std::cerr << i << std::endl;
-    }
+    return evaluate_expression(str);
 }
 } // namespace maths

@@ -19,7 +19,6 @@ TODO basically right.... here's the list of features
 #include <string>
 
 int main() {
-    maths::evaluate_string("hi(hello)");
     tb_init();
     tb_event ev;
     tb_clear();
@@ -42,7 +41,7 @@ int main() {
         }
         if (ev.key == TB_KEY_ENTER) {
             if (text_box.get_text() != "") {
-                number_stack.push_stack(maths::evaluate_expression(text_box.get_text()));
+                number_stack.push_stack(maths::evaluate_string(text_box.get_text()));
                 text_box.clear();
             }
         }

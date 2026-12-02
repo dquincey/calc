@@ -2,7 +2,7 @@
 #include <string>
 namespace maths {
 bool is_between(int low, int high, int val);
-void evaluate_string(std::string str);
+double evaluate_string(std::string str);
 double evaluate_expression(std::string str);
 int move_towards(int a, int b);
 std::string format_double(double num);
