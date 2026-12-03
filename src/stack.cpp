@@ -10,7 +10,6 @@
 #include <string>
 #include <type_traits>
 namespace stack {
-
 Stack::Stack(int X1, int Y1, int X2, int Y2) {
     Stack::x1 = X1;
     Stack::y1 = Y1;
@@ -171,4 +170,10 @@ void Stack::do_operation(double (*func)(double a, double b)) {
         change_focus(-1);
     }
 }
+void Stack::clear_all() { number_stack.clear(); }
+
+void Stack::edit_current(double new_number) { number_stack[focus] = new_number; }
+void Stack::set_edit_mode(bool to) { edit_mode = to; }
+bool &Stack::get_edit_mode() { return edit_mode; }
+double Stack::get_under_focus() { return number_stack[focus]; }
 } // namespace stack

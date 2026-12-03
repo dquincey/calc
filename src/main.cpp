@@ -1,12 +1,9 @@
 /*
 TODO basically right.... here's the list of features
-- brackets
-- square root
 - be able to put an operation on the end and it do that operation
-- be able to edit things in the stack
 - undo tree
-- being able to keep things as expressions. (and fractions)
 - being able to yank things
+- being able to keep things as expressions. (and fractions)
 */
 #include <cctype>
 #define TB_IMPL
@@ -35,12 +32,16 @@ int main() {
         }
         if (ev.ch != 0) {
             if (ev.ch == '-' || ev.ch == '.' || std::isdigit(ev.ch) || ev.ch == '+' || ev.ch == '*' || ev.ch == '/' ||
-                ev.ch == '(' || ev.ch == ')' || ev.ch == '^') {
+                ev.ch == '(' || ev.ch == ')' || ev.ch == '^' || ev.ch == 'R') {
                 text_box.push_char(ev.ch);
             }
         }
-        if (ev.key == TB_KEY_ENTER) {
-            if (text_box.get_text() != "") {
+        if (ev.key == TB_KEY_ENTER && !text_box.get_text().empty()) {
+            if (number_stack.get_edit_mode() == true) {
+                number_stack.edit_current(maths::evaluate_string(text_box.get_text()));
+                text_box.clear();
+                number_stack.set_edit_mode(false);
+            } else {
                 number_stack.push_stack(maths::evaluate_string(text_box.get_text()));
                 text_box.clear();
             }
@@ -94,12 +95,22 @@ int main() {
         if (ev.ch == 'p') {
             number_stack.do_operation(maths::power);
         }
+        if (ev.ch == 'r') {
+            number_stack.do_operation(maths::root);
+        }
         if (ev.ch == 'D') {
             if (number_stack.get_select_mode() == true) {
                 number_stack.delete_selected();
             } else {
                 number_stack.delete_current();
             }
+        }
+        if (ev.ch == 'c') {
+            number_stack.clear_all();
+        }
+        if (ev.ch == 'e') {
+            number_stack.set_edit_mode(true);
+            text_box.set_text(maths::format_double(number_stack.get_under_focus(), false));
         }
         number_stack.clamp_focus();
         tb_clear();

@@ -12,6 +12,7 @@ class Textbox {
   public:
     void render();
     void push_char(const char &character);
+    void set_text(std::string str);
     void move_cursor(int change);
     void clear();
     void backspace();

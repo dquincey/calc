@@ -11,10 +11,16 @@ class Stack {
     int focus;
     int select_origin;
     bool select_mode = false;
+    bool edit_mode = false;
 
   public:
     const bool get_select_mode() const;
+    void set_edit_mode(bool to);
+    bool &get_edit_mode();
+    double get_under_focus();
+    void edit_current(double new_number);
     void to_selected(double (*func)(double a, double b));
+    void clear_all();
     void delete_current();
     void clamp_focus();
     void delete_selected();

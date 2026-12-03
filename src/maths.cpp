@@ -18,21 +18,23 @@ bool is_between(int low, int high, int val) {
     }
     return (val >= low && val <= high);
 }
-std::string format_double(double num) {
+std::string format_double(double num, bool commas = true) {
     std::string str = std::to_string(num);
     str.erase(str.find_last_not_of('0') + 1, std::string::npos);
     str.erase(str.find_last_not_of('.') + 1, std::string::npos);
-    int to;
-    if (str.find(".") != std::string::npos) {
-        to = str.find(".");
-    } else {
-        to = static_cast<int>(str.size());
-    }
+    if (commas == true) {
+        int to;
+        if (str.find(".") != std::string::npos) {
+            to = str.find(".");
+        } else {
+            to = static_cast<int>(str.size());
+        }
 
-    for (int i = 0; i < to; i++) {
+        for (int i = 0; i < to; i++) {
 
-        if (i % 3 == 0 && i > 1 && str[to - 1 - i] != '-') {
-            str.insert((to - i), ",");
+            if (i % 3 == 0 && i > 1 && str[to - 1 - i] != '-') {
+                str.insert((to - i), ",");
+            }
         }
     }
     return str;
@@ -48,6 +50,8 @@ double subtract(double a, double b) { return a - b; }
 double multiply(double a, double b) { return a * b; }
 double divide(double a, double b) { return a / b; }
 double power(double a, double b) { return std::pow(a, b); }
+double root_backwards(double a, double b) { return rootn(b, a); }
+double root(double a, double b) { return rootn(a, b); }
 
 double evaluate_expression(std::string str) {
     std::vector<double> numbers = {};
@@ -109,6 +113,9 @@ double evaluate_expression(std::string str) {
             case '^':
                 operations.emplace_back(power);
                 break;
+            case 'R':
+                operations.emplace_back(root_backwards);
+                break;
             }
         }
     }
@@ -125,7 +132,7 @@ double evaluate_expression(std::string str) {
             operations.erase(operations.begin() + i);
         };
         for (int i = 0; i < static_cast<int>(operations.size());) {
-            if (operations[i] == &power) {
+            if (operations[i] == &power || operations[i] == &root_backwards) {
                 do_operation(i);
             } else {
                 i++;
@@ -162,7 +169,7 @@ double evaluate_string(std::string str) {
     std::vector<pair> bracket_pairs;
 
     for (int i = 0; i < static_cast<int>(str.size()); i++) {
-        if (str[i] == '(' && i - 1 >= 0 && std::isdigit(str[i - 1])) {
+        if (str[i] == '(' && i - 1 >= 0 && (std::isdigit(str[i - 1]) || str[i - 1] == '.')) {
             str.insert(str.begin() + i, '*');
         }
     }

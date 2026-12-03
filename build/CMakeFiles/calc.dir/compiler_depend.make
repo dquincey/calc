@@ -1111,6 +1111,7 @@ CMakeFiles/calc.dir/src/stack.cpp.o: /home/dtonmai/calc/src/stack.cpp \
 
 CMakeFiles/calc.dir/src/textbox.cpp.o: /home/dtonmai/calc/src/textbox.cpp \
   /home/dtonmai/calc/src/draw.hpp \
+  /home/dtonmai/calc/src/stack.hpp \
   /home/dtonmai/calc/src/termbox2.h \
   /home/dtonmai/calc/src/textbox.hpp \
   /usr/include/alloca.h \
@@ -1248,6 +1249,7 @@ CMakeFiles/calc.dir/src/textbox.cpp.o: /home/dtonmai/calc/src/textbox.cpp \
   /usr/include/bits/wordsize.h \
   /usr/include/bits/xopen_lim.h \
   /usr/include/c++/16/algorithm \
+  /usr/include/c++/16/array \
   /usr/include/c++/16/backward/binders.h \
   /usr/include/c++/16/bit \
   /usr/include/c++/16/bits/algorithmfwd.h \
@@ -1263,6 +1265,7 @@ CMakeFiles/calc.dir/src/textbox.cpp.o: /home/dtonmai/calc/src/textbox.cpp \
   /usr/include/c++/16/bits/cpp_type_traits.h \
   /usr/include/c++/16/bits/cxxabi_forced.h \
   /usr/include/c++/16/bits/cxxabi_init_exception.h \
+  /usr/include/c++/16/bits/enable_special_members.h \
   /usr/include/c++/16/bits/erase_if.h \
   /usr/include/c++/16/bits/exception.h \
   /usr/include/c++/16/bits/exception_defines.h \
@@ -1270,6 +1273,8 @@ CMakeFiles/calc.dir/src/textbox.cpp.o: /home/dtonmai/calc/src/textbox.cpp \
   /usr/include/c++/16/bits/functexcept.h \
   /usr/include/c++/16/bits/functional_hash.h \
   /usr/include/c++/16/bits/hash_bytes.h \
+  /usr/include/c++/16/bits/hashtable.h \
+  /usr/include/c++/16/bits/hashtable_policy.h \
   /usr/include/c++/16/bits/invoke.h \
   /usr/include/c++/16/bits/ios_base.h \
   /usr/include/c++/16/bits/istream.tcc \
@@ -1285,6 +1290,7 @@ CMakeFiles/calc.dir/src/textbox.cpp.o: /home/dtonmai/calc/src/textbox.cpp \
   /usr/include/c++/16/bits/new_allocator.h \
   /usr/include/c++/16/bits/new_except.h \
   /usr/include/c++/16/bits/new_throw.h \
+  /usr/include/c++/16/bits/node_handle.h \
   /usr/include/c++/16/bits/ostream.h \
   /usr/include/c++/16/bits/ostream.tcc \
   /usr/include/c++/16/bits/ostream_insert.h \
@@ -1293,8 +1299,10 @@ CMakeFiles/calc.dir/src/textbox.cpp.o: /home/dtonmai/calc/src/textbox.cpp \
   /usr/include/c++/16/bits/predefined_ops.h \
   /usr/include/c++/16/bits/ptr_traits.h \
   /usr/include/c++/16/bits/range_access.h \
+  /usr/include/c++/16/bits/refwrap.h \
   /usr/include/c++/16/bits/requires_hosted.h \
   /usr/include/c++/16/bits/std_abs.h \
+  /usr/include/c++/16/bits/std_function.h \
   /usr/include/c++/16/bits/stdexcept_except.h \
   /usr/include/c++/16/bits/stdexcept_throw.h \
   /usr/include/c++/16/bits/stdexcept_throwfwd.h \
@@ -1316,6 +1324,7 @@ CMakeFiles/calc.dir/src/textbox.cpp.o: /home/dtonmai/calc/src/textbox.cpp \
   /usr/include/c++/16/bits/string_view.tcc \
   /usr/include/c++/16/bits/stringfwd.h \
   /usr/include/c++/16/bits/uniform_int_dist.h \
+  /usr/include/c++/16/bits/unordered_map.h \
   /usr/include/c++/16/bits/uses_allocator.h \
   /usr/include/c++/16/bits/uses_allocator_args.h \
   /usr/include/c++/16/bits/utility.h \
@@ -1324,6 +1333,7 @@ CMakeFiles/calc.dir/src/textbox.cpp.o: /home/dtonmai/calc/src/textbox.cpp \
   /usr/include/c++/16/cctype \
   /usr/include/c++/16/cerrno \
   /usr/include/c++/16/clocale \
+  /usr/include/c++/16/compare \
   /usr/include/c++/16/concepts \
   /usr/include/c++/16/cstddef \
   /usr/include/c++/16/cstdio \
@@ -1333,11 +1343,13 @@ CMakeFiles/calc.dir/src/textbox.cpp.o: /home/dtonmai/calc/src/textbox.cpp \
   /usr/include/c++/16/debug/assertions.h \
   /usr/include/c++/16/debug/debug.h \
   /usr/include/c++/16/exception \
+  /usr/include/c++/16/ext/aligned_buffer.h \
   /usr/include/c++/16/ext/alloc_traits.h \
   /usr/include/c++/16/ext/atomicity.h \
   /usr/include/c++/16/ext/numeric_traits.h \
   /usr/include/c++/16/ext/string_conversions.h \
   /usr/include/c++/16/ext/type_traits.h \
+  /usr/include/c++/16/functional \
   /usr/include/c++/16/initializer_list \
   /usr/include/c++/16/ios \
   /usr/include/c++/16/iosfwd \
@@ -1357,6 +1369,7 @@ CMakeFiles/calc.dir/src/textbox.cpp.o: /home/dtonmai/calc/src/textbox.cpp \
   /usr/include/c++/16/tuple \
   /usr/include/c++/16/type_traits \
   /usr/include/c++/16/typeinfo \
+  /usr/include/c++/16/unordered_map \
   /usr/include/c++/16/vector \
   /usr/include/c++/16/x86_64-pc-linux-gnu/bits/atomic_word.h \
   /usr/include/c++/16/x86_64-pc-linux-gnu/bits/c++allocator.h \

@@ -1,5 +1,6 @@
 #include "textbox.hpp"
 #include "draw.hpp"
+#include "stack.hpp"
 #include "termbox2.h"
 #include <algorithm>
 #include <iostream>
@@ -10,7 +11,11 @@ namespace textbox {
 void Textbox::render() {
     draw::make_square(x1, y1, x2, y2);
     tb_print(string_pos_x, string_pos_y, TB_DEFAULT, TB_DEFAULT, text.c_str());
-    tb_set_cursor(string_pos_x + cursor_position, string_pos_y);
+    if (!text.empty()) {
+        tb_set_cursor(string_pos_x + cursor_position, string_pos_y);
+    } else {
+        tb_hide_cursor();
+    }
 }
 void Textbox::push_char(const char &character) {
     text.insert(text.begin() + cursor_position, character);
@@ -27,7 +32,7 @@ Textbox::Textbox(int X1, int Y1, int X2, int Y2, std::string newtext)
     render();
 }
 void Textbox::backspace() {
-    if (!text.empty()) {
+    if (!text.empty() && cursor_position - 1 >= 0) {
         text.erase(cursor_position - 1, 1);
         move_cursor(-1);
     }
@@ -42,4 +47,9 @@ void Textbox::clear() {
     cursor_position = 0;
 }
 const std::string &Textbox::get_text() const { return text; }
+
+void Textbox::set_text(std::string str) {
+    text = str;
+    cursor_position = text.size();
+}
 } // namespace textbox
