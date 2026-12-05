@@ -1,9 +1,11 @@
 #pragma once
 #include <functional>
+#include <optional>
 #include <string>
 #include <vector>
 namespace stack {
 extern std::vector<int> number_stack;
+extern double (*auto_operation)(double a, double b);
 class Stack {
   private:
     int x1, y1, x2, y2;

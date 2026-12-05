@@ -1,5 +1,6 @@
 /*
 TODO basically right.... here's the list of features
+- standard form
 - be able to put an operation on the end and it do that operation
 - undo tree
 - being able to yank things
@@ -22,13 +23,22 @@ int main() {
 
     std::string display_string = "";
     stack::Stack number_stack{0, 0, tb_width() - 1, tb_height() - 4};
-    textbox::Textbox text_box{0, tb_height() - 3, tb_width() - 1, tb_height() - 1, display_string};
+    textbox::Textbox mode_display{1, tb_height() - 3, tb_width() - 1, tb_height() - 1, "Normal Mode", "Mode Display"};
+    textbox::Textbox text_box{tb_width() / 2 - 2, tb_height() / 2 - 1, tb_width() / 2 + 2, tb_height() / 2 + 1,
+                              display_string};
     tb_present();
 
     while (true) {
         tb_poll_event(&ev);
-        if (ev.ch == 'q' || ev.key == TB_KEY_ESC) {
+        if (ev.ch == 'q') {
             break;
+        }
+        if (ev.key == TB_KEY_ESC) {
+            text_box.clear();
+            number_stack.set_edit_mode(false);
+            if (number_stack.get_select_mode()) {
+                number_stack.toggle_select_mode();
+            }
         }
         if (ev.ch != 0) {
             if (ev.ch == '-' || ev.ch == '.' || std::isdigit(ev.ch) || ev.ch == '+' || ev.ch == '*' || ev.ch == '/' ||
@@ -112,8 +122,14 @@ int main() {
             number_stack.set_edit_mode(true);
             text_box.set_text(maths::format_double(number_stack.get_under_focus(), false));
         }
+
+        if (ev.ch == 'E') {
+            number_stack.set_edit_mode(true);
+        }
         number_stack.clamp_focus();
         tb_clear();
+        mode_display.render();
+        text_box.bind_to_middle();
         text_box.render();
         number_stack.render();
         tb_present();

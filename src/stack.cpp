@@ -3,6 +3,8 @@
 #include "maths.hpp"
 #include "termbox2.h"
 #include <algorithm>
+#include <atomic>
+#include <cstdint>
 #include <cstdlib>
 #include <functional>
 #include <iostream>
@@ -10,6 +12,16 @@
 #include <string>
 #include <type_traits>
 namespace stack {
+
+double (*auto_operation)(double a, double b);
+struct stack_number {
+    double value;
+    std::vector<std::string> rotations;
+    double id;
+    bool check_id(uint64_t other_id) { return id == other_id; }
+
+    stack_number() { id = maths::generate_id(); }
+};
 Stack::Stack(int X1, int Y1, int X2, int Y2) {
     Stack::x1 = X1;
     Stack::y1 = Y1;
@@ -27,6 +39,7 @@ void Stack::push_stack(std::string number) {
     }
     change_focus(1);
 }
+
 void Stack::push_stack(double number) {
     if (number_stack.size() > 0) {
         number_stack.insert(number_stack.begin() + focus + 1, number);
@@ -37,7 +50,7 @@ void Stack::push_stack(double number) {
 }
 
 void Stack::render() {
-    draw::make_square(Stack::x1, Stack::y1, Stack::x2, Stack::y2);
+    draw::make_square(Stack::x1, Stack::y1, Stack::x2, Stack::y2, "Stack");
     int index = 0;
     for (double i : Stack::number_stack) {
         if (index == focus) {
@@ -172,7 +185,13 @@ void Stack::do_operation(double (*func)(double a, double b)) {
 }
 void Stack::clear_all() { number_stack.clear(); }
 
-void Stack::edit_current(double new_number) { number_stack[focus] = new_number; }
+void Stack::edit_current(double new_number) {
+    if (!number_stack.empty()) {
+        number_stack[focus] = new_number;
+    } else {
+        push_stack(new_number);
+    }
+}
 void Stack::set_edit_mode(bool to) { edit_mode = to; }
 bool &Stack::get_edit_mode() { return edit_mode; }
 double Stack::get_under_focus() { return number_stack[focus]; }

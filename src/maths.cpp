@@ -1,5 +1,7 @@
+#include "stack.hpp"
 #include "textbox.hpp"
 #include <algorithm>
+#include <atomic>
 #include <cctype>
 #include <cmath>
 #include <cstdlib>
@@ -198,6 +200,31 @@ double evaluate_string(std::string str) {
             }
         }
     }
+    switch (str.back()) {
+    case '+':
+        stack::auto_operation = add;
+        break;
+    case '-':
+        stack::auto_operation = add;
+        break;
+    case '/':
+        stack::auto_operation = divide;
+        break;
+    case '*':
+        stack::auto_operation = multiply;
+        break;
+    case '^':
+        stack::auto_operation = power;
+        break;
+    case 'R':
+        stack::auto_operation = root;
+        break;
+    };
     return evaluate_expression(str);
+}
+
+uint64_t generate_id() {
+    static std::atomic<uint64_t> counter{1};
+    return counter.fetch_add(1, std::memory_order_relaxed);
 }
 } // namespace maths

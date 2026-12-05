@@ -1,4 +1,5 @@
 #pragma once
+#include <atomic>
 #include <string>
 namespace maths {
 bool is_between(int low, int high, int val);
@@ -13,4 +14,5 @@ double subtract(double a, double b);
 double multiply(double a, double b);
 double divide(double a, double b);
 double power(double a, double b);
+uint64_t generate_id();
 } // namespace maths

@@ -3,19 +3,25 @@
 #include "stack.hpp"
 #include "termbox2.h"
 #include <algorithm>
+#include <cmath>
 #include <iostream>
 #include <string>
 #include <vector>
 namespace textbox {
 
 void Textbox::render() {
-    draw::make_square(x1, y1, x2, y2);
-    tb_print(string_pos_x, string_pos_y, TB_DEFAULT, TB_DEFAULT, text.c_str());
     if (!text.empty()) {
+        draw::make_square(x1 - 1, y1, x2 + 3, y2, title);
+        tb_print(string_pos_x, string_pos_y, TB_DEFAULT, TB_DEFAULT, text.c_str());
         tb_set_cursor(string_pos_x + cursor_position, string_pos_y);
     } else {
         tb_hide_cursor();
     }
+}
+void Textbox::bind_to_middle() {
+    x1 = std::round(tb_width() / 2 - text.length() / 2);
+    x2 = x1 + text.length();
+    string_pos_x = x1 + 1;
 }
 void Textbox::push_char(const char &character) {
     text.insert(text.begin() + cursor_position, character);
@@ -29,6 +35,11 @@ Textbox::Textbox(int X1, int Y1, int X2, int Y2)
 }
 Textbox::Textbox(int X1, int Y1, int X2, int Y2, std::string newtext)
     : x1(X1), x2(X2), y1(Y1), y2(Y2), string_pos_x(x1 + 1), string_pos_y(y1 + 1), text(newtext) {
+    render();
+}
+
+Textbox::Textbox(int X1, int Y1, int X2, int Y2, std::string newtext, std::string new_title)
+    : x1(X1), x2(X2), y1(Y1), y2(Y2), string_pos_x(x1 + 1), string_pos_y(y1 + 1), text(newtext), title(new_title) {
     render();
 }
 void Textbox::backspace() {
