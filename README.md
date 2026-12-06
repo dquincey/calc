@@ -9,7 +9,7 @@ Emacs' calc doesn't *really* emulate this. So I'm gonna try do it myself using *
 that didn't seem to be as intuitive as I'd hoped (Changed my mind more that half way through). So I'm sticking to c++. I tried things _FTXUI_ but now I've decided on the
 more barebones *termbox2* and it's been going quite well.  
 
-<img width="1660" height="1344" alt="image" src="https://github.com/user-attachments/assets/4886f12a-8f96-4408-8707-7d99edc4a56f" />
+<img width="1661" height="1348" alt="image" src="https://github.com/user-attachments/assets/226b9652-262a-48ac-b717-639031e8296d" />
 
 ## List of features
  - Negative numbers
@@ -21,12 +21,12 @@ more barebones *termbox2* and it's been going quite well.
  - Expression evaluation in the text box
  - Automatically puts commas into your numbers for readability 
  - Exponent and square root operations
+ - Undoing
 
 ### What it can't do 
- - Yanking of text
+ - Copying of text
  - Pi operations
  - Fraction
- - Undoing
 
 ## Usage 
  - When you type in a number (or expression e.g 11+4) into the stack and press **Enter** it will be pushed to the stack (text box at the top). (You can even do something like **5+** **Enter** and it will add 5 to the current thing on the stack)
@@ -49,7 +49,11 @@ more barebones *termbox2* and it's been going quite well.
 | root | *r*|_R_ |
 | delete line | *shift d*| | 
 | delete line and move back | *backspace*| |
-| exit | *q/escape*| |
+| clear stack| *c*| |
+| clear text| *escape*| |
+| undo| *u*| |
+| redo| *shift u*| |
+| exit | *q*| |
 
 
 - When you are selecting text, you might wonder which way the non commutative operations go (division, subtraction), well, it's the way that the *focus* is relative to the *selection origin*.

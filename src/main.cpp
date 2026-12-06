@@ -1,8 +1,5 @@
 /*
-TODO basically right.... here's the list of features
 - standard form
-- be able to put an operation on the end and it do that operation
-- undo tree
 - being able to yank things
 - being able to keep things as expressions. (and fractions)
 */
@@ -152,7 +149,7 @@ int main() {
         }
 
         if (ev.ch == 'U') {
-            history::redo();
+            history::undo();
         }
         number_stack.clamp_focus();
         tb_clear();
