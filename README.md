@@ -12,6 +12,7 @@ more barebones *termbox2* and it's been going quite well.
 <img width="1660" height="1344" alt="image" src="https://github.com/user-attachments/assets/4886f12a-8f96-4408-8707-7d99edc4a56f" />
 
 ## List of features
+ - Negative numbers
  - Moving parts on the stack
  - Deletion in the stack
  - selection
@@ -19,31 +20,36 @@ more barebones *termbox2* and it's been going quite well.
  - Classic +-*/ 
  - Expression evaluation in the text box
  - Automatically puts commas into your numbers for readability 
-
-### What it can't do (yet)
  - Exponent and square root operations
+
+### What it can't do 
  - Yanking of text
  - Pi operations
- - Fractions
+ - Fraction
  - Undoing
 
 ## Usage 
- - When you type in a number (or expression e.g 11+4) into the stack and press **Enter** it will be pushed to the stack (text box at the top).
+ - When you type in a number (or expression e.g 11+4) into the stack and press **Enter** it will be pushed to the stack (text box at the top). (You can even do something like **5+** **Enter** and it will add 5 to the current thing on the stack)
  - From here you have access to some functions including selection, moving, operations (add, multiply, etc) , deletion
+ - For editing, you can press *e* or *E*. *e* will paste the number under the cursor in to the editing box, while *E* won't 
  - When selecting, you can also do these same actions but to the whole selection  
  
-| Function | Keybind|
-| -------- | ------- |
-| move focus up/down| *j/k*|
-| toggle selection mode  | *v (or shift-v)*|
-| move line(s)    | *shift j/k*|
-| add     | *a*|
-| subtract| *s*|
-| divide| *d*|
-| multiply    | *m*|
-| delete line | *shift d*|
-| delete line and move back | *backspace*|
-| exit | *q/escape*|
+| Function | Keybind| Symbol for expressions (if any) |
+| -------- | ------- | ---|
+| move focus up/down| *j/k*| |
+| toggle selection mode  | *v (or shift-v)*| |
+| move line(s)    | *shift j/k*| |
+| edit line(s)    | *e*| |
+| edit line(s) without using the current one  | *E*| |
+| add     | *a*|*+* |
+| subtract| *s*|*-* |
+| divide| *d*|*/* |
+| multiply    | *m*|_*_ |
+| exponent (power)| *p*|_^_ |
+| root | *r*|_R_ |
+| delete line | *shift d*| | 
+| delete line and move back | *backspace*| |
+| exit | *q/escape*| |
 
 
 - When you are selecting text, you might wonder which way the non commutative operations go (division, subtraction), well, it's the way that the *focus* is relative to the *selection origin*.
