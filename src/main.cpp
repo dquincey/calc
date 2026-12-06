@@ -22,8 +22,7 @@ int main() {
     tb_clear();
 
     std::string display_string = "";
-    stack::Stack number_stack{0, 0, tb_width() - 1, tb_height() - 4};
-    textbox::Textbox mode_display{1, tb_height() - 3, tb_width() - 1, tb_height() - 1, "Normal Mode", "Mode Display"};
+    stack::Stack number_stack{0, 0, tb_width() - 1, tb_height() - 1};
     textbox::Textbox text_box{tb_width() / 2 - 2, tb_height() / 2 - 1, tb_width() / 2 + 2, tb_height() / 2 + 1,
                               display_string};
     tb_present();
@@ -35,7 +34,7 @@ int main() {
         }
         if (ev.key == TB_KEY_ESC) {
             text_box.clear();
-            number_stack.set_edit_mode(false);
+            stack::edit_mode = false;
             if (number_stack.get_select_mode()) {
                 number_stack.toggle_select_mode();
             }
@@ -47,18 +46,26 @@ int main() {
             }
         }
         if (ev.key == TB_KEY_ENTER && !text_box.get_text().empty()) {
-            if (number_stack.get_edit_mode() == true) {
-                number_stack.edit_current(maths::evaluate_string(text_box.get_text()));
+            if (stack::edit_mode == true) {
+                if (number_stack.get_select_mode() == true) {
+                    number_stack.edit_selected(maths::evaluate_string(text_box.get_text()));
+                } else {
+                    number_stack.edit_current(maths::evaluate_string(text_box.get_text()));
+                }
+
                 text_box.clear();
-                number_stack.set_edit_mode(false);
+                stack::edit_mode = false;
             } else {
                 number_stack.push_stack(maths::evaluate_string(text_box.get_text()));
                 text_box.clear();
             }
         }
         if (ev.key == TB_KEY_BACKSPACE || ev.key == TB_KEY_BACKSPACE2) {
+
             if (!text_box.get_text().empty()) {
                 text_box.backspace();
+            } else if (stack::edit_mode == true) {
+                stack::edit_mode = false;
             } else {
                 if (number_stack.get_select_mode() == true) {
                     number_stack.delete_selected();
@@ -119,16 +126,15 @@ int main() {
             number_stack.clear_all();
         }
         if (ev.ch == 'e') {
-            number_stack.set_edit_mode(true);
+            stack::edit_mode = true;
             text_box.set_text(maths::format_double(number_stack.get_under_focus(), false));
         }
 
         if (ev.ch == 'E') {
-            number_stack.set_edit_mode(true);
+            stack::edit_mode = true;
         }
         number_stack.clamp_focus();
         tb_clear();
-        mode_display.render();
         text_box.bind_to_middle();
         text_box.render();
         number_stack.render();

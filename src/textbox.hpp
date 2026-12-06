@@ -1,6 +1,8 @@
 #pragma once
 #include <string>
 namespace textbox {
+
+const int base_length = 30;
 class Textbox {
 
   private:

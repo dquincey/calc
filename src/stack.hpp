@@ -6,6 +6,8 @@
 namespace stack {
 extern std::vector<int> number_stack;
 extern double (*auto_operation)(double a, double b);
+
+extern bool edit_mode;
 class Stack {
   private:
     int x1, y1, x2, y2;
@@ -13,13 +15,12 @@ class Stack {
     int focus;
     int select_origin;
     bool select_mode = false;
-    bool edit_mode = false;
 
   public:
     const bool get_select_mode() const;
-    void set_edit_mode(bool to);
-    bool &get_edit_mode();
     double get_under_focus();
+
+    void edit_selected(double num);
     void edit_current(double new_number);
     void to_selected(double (*func)(double a, double b));
     void clear_all();

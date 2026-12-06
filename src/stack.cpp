@@ -12,7 +12,7 @@
 #include <string>
 #include <type_traits>
 namespace stack {
-
+bool edit_mode = false;
 double (*auto_operation)(double a, double b);
 struct stack_number {
     double value;
@@ -77,7 +77,7 @@ void Stack::render() {
 }
 
 void Stack::change_focus(int change) {
-    if (!number_stack.empty()) {
+    if (!number_stack.empty() and !edit_mode) {
         focus = std::clamp(change + focus, 0, static_cast<int>(number_stack.size() - 1));
     }
 }
@@ -192,7 +192,8 @@ void Stack::edit_current(double new_number) {
         push_stack(new_number);
     }
 }
-void Stack::set_edit_mode(bool to) { edit_mode = to; }
-bool &Stack::get_edit_mode() { return edit_mode; }
+void Stack::edit_selected(double num) {
+    to_selected([this, &num]() { number_stack[focus] = num; });
+}
 double Stack::get_under_focus() { return number_stack[focus]; }
 } // namespace stack

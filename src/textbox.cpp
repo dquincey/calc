@@ -5,13 +5,14 @@
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+#include <numeric>
 #include <string>
 #include <vector>
 namespace textbox {
 
 void Textbox::render() {
-    if (!text.empty()) {
-        draw::make_square(x1 - 1, y1, x2 + 3, y2, title);
+    if (!text.empty() or stack::edit_mode == true) {
+        draw::make_square(x1 - 1, y1, x2 + 1, y2, title);
         tb_print(string_pos_x, string_pos_y, TB_DEFAULT, TB_DEFAULT, text.c_str());
         tb_set_cursor(string_pos_x + cursor_position, string_pos_y);
     } else {
@@ -19,9 +20,14 @@ void Textbox::render() {
     }
 }
 void Textbox::bind_to_middle() {
-    x1 = std::round(tb_width() / 2 - text.length() / 2);
-    x2 = x1 + text.length();
-    string_pos_x = x1 + 1;
+    x1 = std::floor(tb_width() / 2 - base_length / 2);
+    x2 = x1 + base_length;
+    if (text.length() > x2 - x1) {
+        x1 = static_cast<int>(tb_width() / 2 - text.length() / 2);
+        x2 = x1 + text.length();
+        string_pos_x = x1 + 1;
+    }
+    string_pos_x = static_cast<int>((x1 + x2) / 2) - static_cast<int>(text.length() / 2);
 }
 void Textbox::push_char(const char &character) {
     text.insert(text.begin() + cursor_position, character);
