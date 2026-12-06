@@ -5,7 +5,7 @@
 #include <vector>
 namespace stack {
 extern std::vector<int> number_stack;
-extern double (*auto_operation)(double a, double b);
+extern double (*auto_operation)(double, double);
 
 extern bool edit_mode;
 class Stack {

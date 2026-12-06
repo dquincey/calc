@@ -9,11 +9,12 @@
 #include <functional>
 #include <iostream>
 #include <iterator>
+#include <optional>
 #include <string>
 #include <type_traits>
 namespace stack {
 bool edit_mode = false;
-double (*auto_operation)(double a, double b);
+double (*auto_operation)(double, double) = nullptr;
 struct stack_number {
     double value;
     std::vector<std::string> rotations;
@@ -47,6 +48,10 @@ void Stack::push_stack(double number) {
         number_stack.emplace_back(number);
     }
     change_focus(1);
+    if (auto_operation != nullptr) {
+        do_operation(auto_operation);
+        auto_operation = nullptr;
+    }
 }
 
 void Stack::render() {
