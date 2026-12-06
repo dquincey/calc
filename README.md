@@ -96,4 +96,4 @@ Go to the releases and ideally click the top one.
 
 You can now run it with `./calc`
 
-Press **escape** or **q**  to exit.
+Press **q**  to exit.
