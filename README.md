@@ -9,7 +9,7 @@ Emacs' calc doesn't *really* emulate this. So I'm gonna try do it myself using *
 that didn't seem to be as intuitive as I'd hoped (Changed my mind more that half way through). So I'm sticking to c++. I tried things _FTXUI_ but now I've decided on the
 more barebones *termbox2* and it's been going quite well.  
 
-<img width="1661" height="1348" alt="image" src="https://github.com/user-attachments/assets/226b9652-262a-48ac-b717-639031e8296d" />
+<img width="830" height="674" alt="image" src="https://github.com/user-attachments/assets/226b9652-262a-48ac-b717-639031e8296d" />
 
 ## List of features
  - Negative numbers
