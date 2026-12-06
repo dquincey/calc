@@ -14,7 +14,9 @@
 #include <type_traits>
 namespace stack {
 bool edit_mode = false;
+int focus;
 double (*auto_operation)(double, double) = nullptr;
+std::vector<double> number_stack;
 struct stack_number {
     double value;
     std::vector<std::string> rotations;
@@ -28,7 +30,7 @@ Stack::Stack(int X1, int Y1, int X2, int Y2) {
     Stack::y1 = Y1;
     Stack::x2 = X2;
     Stack::y2 = Y2;
-    Stack::focus = 0;
+    focus = 0;
     Stack::render();
 }
 
@@ -57,7 +59,7 @@ void Stack::push_stack(double number) {
 void Stack::render() {
     draw::make_square(Stack::x1, Stack::y1, Stack::x2, Stack::y2, "Stack");
     int index = 0;
-    for (double i : Stack::number_stack) {
+    for (double i : number_stack) {
         if (index == focus) {
             tb_print(Stack::x1 + 1, Stack::y1 + index + 1, TB_RED | TB_BOLD, TB_DEFAULT, "> ");
             if (select_mode && maths::is_between(select_origin, focus, index)) {

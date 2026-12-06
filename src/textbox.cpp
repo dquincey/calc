@@ -11,6 +11,11 @@
 namespace textbox {
 
 void Textbox::render() {
+    if (stack::edit_mode) {
+        title = "Edit";
+    } else {
+        title = "Insert";
+    }
     if (!text.empty() or stack::edit_mode == true) {
         draw::make_square(x1 - 1, y1, x2 + 1, y2, title);
         tb_print(string_pos_x, string_pos_y, TB_DEFAULT, TB_DEFAULT, text.c_str());

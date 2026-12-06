@@ -4,15 +4,14 @@
 #include <string>
 #include <vector>
 namespace stack {
-extern std::vector<int> number_stack;
+extern std::vector<double> number_stack;
 extern double (*auto_operation)(double, double);
+extern int focus;
 
 extern bool edit_mode;
 class Stack {
   private:
     int x1, y1, x2, y2;
-    std::vector<double> number_stack = {};
-    int focus;
     int select_origin;
     bool select_mode = false;
 

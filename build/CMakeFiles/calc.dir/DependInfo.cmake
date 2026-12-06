@@ -9,6 +9,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/dtonmai/calc/src/draw.cpp" "CMakeFiles/calc.dir/src/draw.cpp.o" "gcc" "CMakeFiles/calc.dir/src/draw.cpp.o.d"
+  "/home/dtonmai/calc/src/history.cpp" "CMakeFiles/calc.dir/src/history.cpp.o" "gcc" "CMakeFiles/calc.dir/src/history.cpp.o.d"
   "/home/dtonmai/calc/src/main.cpp" "CMakeFiles/calc.dir/src/main.cpp.o" "gcc" "CMakeFiles/calc.dir/src/main.cpp.o.d"
   "/home/dtonmai/calc/src/maths.cpp" "CMakeFiles/calc.dir/src/maths.cpp.o" "gcc" "CMakeFiles/calc.dir/src/maths.cpp.o.d"
   "/home/dtonmai/calc/src/stack.cpp" "CMakeFiles/calc.dir/src/stack.cpp.o" "gcc" "CMakeFiles/calc.dir/src/stack.cpp.o.d"

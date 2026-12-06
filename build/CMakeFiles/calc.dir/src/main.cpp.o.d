@@ -100,14 +100,9 @@ CMakeFiles/calc.dir/src/main.cpp.o: /home/dtonmai/calc/src/main.cpp \
  /usr/include/c++/16/bits/memory_resource.h /usr/include/c++/16/cstddef \
  /usr/include/c++/16/bits/uses_allocator.h \
  /usr/include/c++/16/bits/uses_allocator_args.h /usr/include/c++/16/tuple \
- /usr/include/c++/16/bits/invoke.h /home/dtonmai/calc/src/maths.hpp \
- /usr/include/c++/16/atomic /usr/include/c++/16/bits/atomic_base.h \
- /usr/include/c++/16/bits/atomic_lockfree_defines.h \
- /usr/include/c++/16/cstdint \
- /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h \
- /usr/include/stdint.h /usr/include/bits/stdint-uintn.h \
- /usr/include/bits/stdint-least.h /home/dtonmai/calc/src/stack.hpp \
- /usr/include/c++/16/functional /usr/include/c++/16/bits/refwrap.h \
+ /usr/include/c++/16/bits/invoke.h /home/dtonmai/calc/src/history.hpp \
+ /home/dtonmai/calc/src/stack.hpp /usr/include/c++/16/functional \
+ /usr/include/c++/16/bits/refwrap.h \
  /usr/include/c++/16/bits/std_function.h \
  /usr/include/c++/16/bits/functexcept.h /usr/include/c++/16/unordered_map \
  /usr/include/c++/16/bits/unordered_map.h \
@@ -119,7 +114,13 @@ CMakeFiles/calc.dir/src/main.cpp.o: /home/dtonmai/calc/src/main.cpp \
  /usr/include/c++/16/bits/stl_vector.h \
  /usr/include/c++/16/bits/stl_bvector.h \
  /usr/include/c++/16/bits/vector.tcc /usr/include/c++/16/array \
- /usr/include/c++/16/compare /home/dtonmai/calc/src/termbox2.h \
+ /usr/include/c++/16/compare /home/dtonmai/calc/src/maths.hpp \
+ /usr/include/c++/16/atomic /usr/include/c++/16/bits/atomic_base.h \
+ /usr/include/c++/16/bits/atomic_lockfree_defines.h \
+ /usr/include/c++/16/cstdint \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h \
+ /usr/include/stdint.h /usr/include/bits/stdint-uintn.h \
+ /usr/include/bits/stdint-least.h /home/dtonmai/calc/src/termbox2.h \
  /usr/include/fcntl.h /usr/include/bits/fcntl.h \
  /usr/include/bits/fcntl-linux.h /usr/include/bits/types/struct_iovec.h \
  /usr/include/bits/cloexec.h /usr/include/linux/falloc.h \

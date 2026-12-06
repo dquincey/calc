@@ -2,6 +2,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/calc.dir/link.d"
   "CMakeFiles/calc.dir/src/draw.cpp.o"
   "CMakeFiles/calc.dir/src/draw.cpp.o.d"
+  "CMakeFiles/calc.dir/src/history.cpp.o"
+  "CMakeFiles/calc.dir/src/history.cpp.o.d"
   "CMakeFiles/calc.dir/src/main.cpp.o"
   "CMakeFiles/calc.dir/src/main.cpp.o.d"
   "CMakeFiles/calc.dir/src/maths.cpp.o"
