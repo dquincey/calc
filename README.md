@@ -7,11 +7,12 @@ Emacs' calc doesn't *really* emulate this. So I'm gonna try do it myself using *
 
  I was initially planning to try to do this in *rust* with *ratatui*. But 
 that didn't seem to be as intuitive as I'd hoped (Changed my mind more that half way through). So I'm sticking to c++. I tried things _FTXUI_ but now I've decided on the
-more barebones *termbox2* and it's been going quite well.  
+more barebones *termbox2* and it's been going quite well. That's why the first release has pretty much nothing - I changed my mind too much.
 
 <img width="830" height="674" alt="image" src="https://github.com/user-attachments/assets/226b9652-262a-48ac-b717-639031e8296d" />
 
 ## List of features
+_Please note that this is only for the latest release. Earlier ones will have less of these_
  - Negative numbers
  - Moving parts on the stack
  - Deletion in the stack
