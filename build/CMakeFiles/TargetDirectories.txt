@@ -1,3 +1,0 @@
-/home/dtonmai/calc/build/CMakeFiles/calc.dir
-/home/dtonmai/calc/build/CMakeFiles/edit_cache.dir
-/home/dtonmai/calc/build/CMakeFiles/rebuild_cache.dir
