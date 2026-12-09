@@ -14,15 +14,16 @@
 #include <iostream>
 #include <string>
 
-int main() {
+int main()
+{
     tb_init();
     tb_event ev;
     tb_clear();
 
     std::string display_string = "";
-    stack::Stack number_stack{0, 0, tb_width() - 1, tb_height() - 1};
-    textbox::Textbox text_box{tb_width() / 2 - 2, tb_height() / 2 - 1, tb_width() / 2 + 2, tb_height() / 2 + 1,
-                              display_string};
+    stack::Stack number_stack { 0, 0, tb_width() - 1, tb_height() - 1 };
+    textbox::Textbox text_box { tb_width() / 2 - 2, tb_height() / 2 - 1, tb_width() / 2 + 2, tb_height() / 2 + 1,
+        display_string };
     history::add_to_history();
     tb_present();
 
@@ -39,8 +40,8 @@ int main() {
             }
         }
         if (ev.ch != 0) {
-            if (ev.ch == '-' || ev.ch == '.' || std::isdigit(ev.ch) || ev.ch == '+' || ev.ch == '*' || ev.ch == '/' ||
-                ev.ch == '(' || ev.ch == ')' || ev.ch == '^' || ev.ch == 'R') {
+            if (ev.ch == '-' || ev.ch == '.' || std::isdigit(ev.ch) || ev.ch == '+' || ev.ch == '*' || ev.ch == '/'
+                || ev.ch == '(' || ev.ch == ')' || ev.ch == '^' || ev.ch == 'R') {
                 text_box.push_char(ev.ch);
             }
         }

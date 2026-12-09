@@ -14,13 +14,15 @@
 #include <utility>
 #include <vector>
 namespace maths {
-bool is_between(int low, int high, int val) {
+bool is_between(int low, int high, int val)
+{
     if (low > high) {
         std::swap(low, high);
     }
     return (val >= low && val <= high);
 }
-std::string format_double(double num, bool commas = true) {
+std::string format_double(double num, bool commas = true)
+{
     std::string str = std::to_string(num);
     str.erase(str.find_last_not_of('0') + 1, std::string::npos);
     str.erase(str.find_last_not_of('.') + 1, std::string::npos);
@@ -41,7 +43,8 @@ std::string format_double(double num, bool commas = true) {
     }
     return str;
 }
-int move_towards(int a, int b) {
+int move_towards(int a, int b)
+{
     int direction = (b - a) / std::abs(b - a);
     auto [low, high] = std::minmax(a, b);
     return std::clamp(a + direction, low, high);
@@ -55,8 +58,9 @@ double power(double a, double b) { return std::pow(a, b); }
 double root_backwards(double a, double b) { return rootn(b, a); }
 double root(double a, double b) { return rootn(a, b); }
 
-double evaluate_expression(std::string str) {
-    std::vector<double> numbers = {};
+double evaluate_expression(std::string str)
+{
+    std::vector<double> numbers = { };
     std::vector<double (*)(double, double)> operations;
     auto get_number = [&](int start) -> std::string {
         auto is_viable = [&](char ch) -> bool {
@@ -161,7 +165,8 @@ double evaluate_expression(std::string str) {
     return calculate();
 }
 
-double evaluate_string(std::string str) {
+double evaluate_string(std::string str)
+{
     struct pair {
         std::optional<int> open;
         std::optional<int> close;
@@ -182,7 +187,7 @@ double evaluate_string(std::string str) {
         if (str[i] == '(') {
             current_level++;
             max_level++;
-            bracket_pairs.emplace_back(pair{i});
+            bracket_pairs.emplace_back(pair { i });
             priority.emplace_back(static_cast<int>(bracket_pairs.size() - 1));
             bracket_pairs.back().level = current_level;
         } else if (str[i] == ')' && !bracket_pairs.empty()) {
@@ -196,7 +201,7 @@ double evaluate_string(std::string str) {
             if (i.level == j && i.close.has_value()) {
                 std::string bracketed_string = str.substr(i.open.value() + 1, i.close.value() - i.open.value() - 1);
                 str.replace(i.open.value(), i.close.value() - i.open.value() + 1,
-                            std::to_string(evaluate_expression(bracketed_string)));
+                    std::to_string(evaluate_expression(bracketed_string)));
             }
         }
     }
@@ -223,8 +228,9 @@ double evaluate_string(std::string str) {
     return evaluate_expression(str);
 }
 
-uint64_t generate_id() {
-    static std::atomic<uint64_t> counter{1};
+uint64_t generate_id()
+{
+    static std::atomic<uint64_t> counter { 1 };
     return counter.fetch_add(1, std::memory_order_relaxed);
 }
 } // namespace maths

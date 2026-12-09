@@ -1,2 +1,3 @@
 /target
-/build/_deps
+/build/
+/src/termbox2.h
